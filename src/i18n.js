@@ -1,13 +1,14 @@
 // Idiomas, rotas e textos do site.
-// O pt-BR é a versão original (servida na raiz); as demais ficam em /en/, /es/ e /it/.
+// O inglês é servido na raiz; os demais idiomas ficam em /es/, /it/ e /pt-br/.
+// (Os textos originais dos artigos continuam sendo os pt-BR, no repositório writings.)
 
-export const LANGS = ['pt-BR', 'en', 'es', 'it'];
-export const DEFAULT_LANG = 'pt-BR';
+export const LANGS = ['en', 'es', 'it', 'pt-BR'];
+export const DEFAULT_LANG = 'en';
 
 // Ordem da barra de idiomas (a mesma dos READMEs dos repositórios).
 export const LANG_BAR = ['en', 'es', 'it', 'pt-BR'];
 
-const PREFIX = { 'pt-BR': '', en: '/en', es: '/es', it: '/it' };
+const PREFIX = { en: '', es: '/es', it: '/it', 'pt-BR': '/pt-br' };
 const SECTION = { 'pt-BR': 'escritos', en: 'writings', es: 'escritos', it: 'scritti' };
 
 export const homeUrl = (lang) => `${PREFIX[lang]}/`;
@@ -67,6 +68,8 @@ export const T = {
       ['universum-arcanum', 'Universum Arcanum', 'Universo de fantasia sombria revelado por documentos escritos pelos próprios habitantes.'],
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Aplicação .NET 10 com APIs REST e MCP para dados históricos e geração de jogos das loterias brasileiras.'],
       ['bookmarks', 'Bookmarks', 'Coleção curada de links, ferramentas e referências que merecem ser descobertos e guardados.'],
+      ["decision-architecture-handbook", "Decision Architecture Handbook", "Guia prático para estruturar, compreender, registrar e evoluir decisões, com edições em PDF e EPUB e uma skill para IA."],
+      ["writings", "Writings", "Os escritos deste site, com o original em português, traduções e versões comprimidas para IA."],
     ],
     back: 'Voltar',
     readOtherLangs: 'Este texto em',
@@ -108,6 +111,8 @@ export const T = {
       ['universum-arcanum', 'Universum Arcanum', 'A dark fantasy universe revealed through documents written by its own inhabitants.'],
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'A .NET 10 application with REST APIs and MCP for Brazilian lottery history and game generation.'],
       ['bookmarks', 'Bookmarks', 'A curated collection of links, tools, and references worth discovering and keeping.'],
+      ["decision-architecture-handbook", "Decision Architecture Handbook", "A practical guide to structuring, understanding, documenting, and evolving decisions, with PDF and EPUB editions and an AI skill."],
+      ["writings", "Writings", "The writings on this site, with the Portuguese originals, translations, and compressed versions for AI."],
     ],
     back: 'Back',
     readOtherLangs: 'This text in',
@@ -149,6 +154,8 @@ export const T = {
       ['universum-arcanum', 'Universum Arcanum', 'Universo de fantasía oscura revelado a través de documentos escritos por sus propios habitantes.'],
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Aplicación .NET 10 con APIs REST y MCP para datos históricos y generación de juegos de las loterías brasileñas.'],
       ['bookmarks', 'Bookmarks', 'Colección curada de enlaces, herramientas y referencias que vale la pena descubrir y guardar.'],
+      ["decision-architecture-handbook", "Decision Architecture Handbook", "Guía práctica para estructurar, comprender, registrar y evolucionar decisiones, con ediciones en PDF y EPUB y una skill para IA."],
+      ["writings", "Writings", "Los escritos de este sitio, con el original en portugués, traducciones y versiones comprimidas para IA."],
     ],
     back: 'Volver',
     readOtherLangs: 'Este texto en',
@@ -190,6 +197,8 @@ export const T = {
       ['universum-arcanum', 'Universum Arcanum', 'Un universo dark fantasy rivelato attraverso documenti scritti dai suoi stessi abitanti.'],
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Applicazione .NET 10 con API REST e MCP per lo storico e la generazione di giocate delle lotterie brasiliane.'],
       ['bookmarks', 'Bookmarks', 'Una raccolta curata di link, strumenti e riferimenti che vale la pena scoprire e conservare.'],
+      ["decision-architecture-handbook", "Decision Architecture Handbook", "Una guida pratica per strutturare, comprendere, documentare ed evolvere le decisioni, con edizioni PDF ed EPUB e una skill per l'IA."],
+      ["writings", "Writings", "Gli scritti di questo sito, con gli originali in portoghese, le traduzioni e le versioni compresse per l'IA."],
     ],
     back: 'Indietro',
     readOtherLangs: 'Questo testo in',

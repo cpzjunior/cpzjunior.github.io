@@ -8,7 +8,7 @@ Built with [Astro](https://astro.build) and deployed to GitHub Pages by GitHub A
 
 - Articles come from [cpzjunior/writings](https://github.com/cpzjunior/writings) at build time. Each numbered folder becomes a page in every language that has a `README.<lang>.md`; title and subtitle come from the first `#` heading and the italic line below it.
 - UI texts, about, handbook and projects live in `src/i18n.js`.
-- `pt-BR` is served at `/`, the other languages at `/en/`, `/es/` and `/it/`.
+- English is served at `/`, the other languages at `/es/`, `/it/` and `/pt-br/`.
 - `/llms.txt` lists the site for AI systems, pointing to each article's `README.ai.md`.
 
 ## Publishing a new article

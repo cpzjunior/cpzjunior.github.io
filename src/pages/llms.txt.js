@@ -14,7 +14,7 @@ export function GET({ site }) {
     '',
     t.aboutText[1],
     '',
-    'Original content is written in Brazilian Portuguese (site root); English, Spanish and Italian versions live under /en/, /es/ and /it/.',
+    'The site root is in English; Spanish, Italian and Brazilian Portuguese versions live under /es/, /it/ and /pt-br/. Articles are originally written in Brazilian Portuguese.',
     'Each writing also has a compressed English representation for AI systems (README.ai.md), linked below.',
     '',
     '## Profiles',

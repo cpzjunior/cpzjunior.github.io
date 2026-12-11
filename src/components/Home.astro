@@ -7,6 +7,15 @@ const { lang } = Astro.props;
 const t = T[lang];
 const writings = getWritings().filter((w) => w.langs[lang]);
 const latest = writings.slice(0, 6);
+// Links e projetos sempre em ordem alfabética.
+const social = [
+  ['Email', LINKS.email],
+  ['GitHub', LINKS.github],
+  ['LinkedIn', LINKS.linkedin],
+  ['Medium', LINKS.medium],
+  ['Substack', LINKS.substack],
+].sort((a, b) => a[0].localeCompare(b[0]));
+const projects = [...t.projectList].sort((a, b) => a[1].localeCompare(b[1]));
 const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architecture-handbook-${lang}`;
 ---
 
@@ -15,15 +24,12 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
   <h1>Carlos Zanoveli</h1>
   <p class="role">{t.title}</p>
   <p class="links">
-    <a href={LINKS.linkedin}>LinkedIn</a>
-    <span>|</span>
-    <a href={LINKS.github}>GitHub</a>
-    <span>|</span>
-    <a href={LINKS.medium}>Medium</a>
-    <span>|</span>
-    <a href={LINKS.substack}>Substack</a>
-    <span>|</span>
-    <a href={LINKS.email}>Email</a>
+    {social.map(([label, href], i) => (
+      <>
+        {i > 0 && <span>|</span>}
+        <a href={href}>{label}</a>
+      </>
+    ))}
   </p>
 </header>
 
@@ -74,7 +80,7 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
   <section>
     <h2>{t.projects}</h2>
     <ul class="entries">
-      {t.projectList.map(([repo, name, desc]) => (
+      {projects.map(([repo, name, desc]) => (
         <li>
           <a href={`${LINKS.github}/${repo}`}>{name}</a>
           <span class="muted">{desc}</span>
@@ -88,6 +94,7 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
 
 <style>
   .hero { text-align: center; margin-bottom: 1rem; }
+  .hero p { text-align: center; }
   .avatar {
     width: 120px;
     height: 120px;
