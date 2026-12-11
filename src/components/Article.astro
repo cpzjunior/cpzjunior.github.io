@@ -1,0 +1,83 @@
+---
+import Footer from './Footer.astro';
+import { T, LINKS, README_FILE, writingsUrl } from '../i18n.js';
+
+const { lang, writing } = Astro.props;
+const t = T[lang];
+const a = writing.langs[lang];
+const repoBase = `${LINKS.writingsRepo}/blob/main/${writing.folder}`;
+---
+
+<p class="back"><a href={writingsUrl(lang)}>← {t.writings}</a></p>
+
+<article>
+  <header>
+    <h1>{a.title}</h1>
+    {a.subtitle && <p class="subtitle">{a.subtitle}</p>}
+  </header>
+
+  <div class="prose" set:html={a.html} />
+
+  <p class="source muted">
+    {t.sourceNote}
+    <a href={`${repoBase}/${README_FILE[lang]}`}>GitHub</a>
+    {writing.hasAi && (
+      <>
+        · <a href={`${repoBase}/README.ai.md`}>{t.aiVersion}</a>
+      </>
+    )}
+  </p>
+</article>
+
+<Footer lang={lang} />
+
+<style>
+  .back { font-size: 0.9rem; margin: 0 0 2rem; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+  .subtitle { font-style: italic; color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+  .source { margin-top: 3rem; font-size: 0.9rem; }
+
+  .prose :global(h2) { font-size: 1.35rem; margin: 2.5rem 0 1rem; }
+  .prose :global(h3) { font-size: 1.1rem; margin: 2rem 0 0.75rem; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--faint); margin: 2rem 0; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.4rem; margin: 0 0 1rem; }
+  .prose :global(li) { margin-bottom: 0.35rem; }
+  .prose :global(strong) { color: #fff; font-weight: 650; }
+  .prose :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 3px solid var(--faint);
+    color: var(--muted);
+  }
+  .prose :global(code) {
+    font-size: 0.88em;
+    background: #ffffff10;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .prose :global(pre) {
+    background: #0d0d0f;
+    border: 1px solid var(--faint);
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .prose :global(pre code) { background: none; padding: 0; }
+  .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 1.5rem 0;
+  }
+  .prose :global(th), .prose :global(td) {
+    border: 1px solid var(--faint);
+    padding: 0.45rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(th) { background: #ffffff08; }
+  .prose :global(img) { max-width: 100%; height: auto; }
+</style>

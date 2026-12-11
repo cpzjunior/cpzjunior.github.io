@@ -1,0 +1,9 @@
+---
+import { T, LINKS } from '../i18n.js';
+const { lang } = Astro.props;
+const t = T[lang];
+---
+
+<footer class="site">
+  © {new Date().getFullYear()} Carlos Zanoveli · {t.footer} · <a href={LINKS.siteRepo}>{t.sourceCode}</a>
+</footer>

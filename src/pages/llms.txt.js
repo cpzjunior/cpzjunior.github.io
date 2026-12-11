@@ -1,0 +1,51 @@
+// /llms.txt: resumo do site para sistemas de IA, apontando para as versões README.ai.md.
+import { LINKS, T, articleUrl } from '../i18n.js';
+import { getWritings } from '../lib/writings.js';
+
+export function GET({ site }) {
+  const t = T.en;
+  const abs = (p) => new URL(p, site).href;
+  const raw = (folder) => `https://raw.githubusercontent.com/cpzjunior/writings/main/${folder}/README.ai.md`;
+
+  const lines = [
+    '# Carlos Zanoveli',
+    '',
+    `> ${t.aboutText[0]}`,
+    '',
+    t.aboutText[1],
+    '',
+    'Original content is written in Brazilian Portuguese (site root); English, Spanish and Italian versions live under /en/, /es/ and /it/.',
+    'Each writing also has a compressed English representation for AI systems (README.ai.md), linked below.',
+    '',
+    '## Profiles',
+    '',
+    `- [LinkedIn](${LINKS.linkedin})`,
+    `- [GitHub](${LINKS.github})`,
+    `- [Medium](${LINKS.medium})`,
+    `- [Substack](${LINKS.substack})`,
+    '',
+    '## Decision Architecture Handbook',
+    '',
+    `- [Repository](${LINKS.handbookRepo}): ${t.handbookSubtitle}`,
+    `- [AI version](https://raw.githubusercontent.com/cpzjunior/decision-architecture-handbook/main/README.ai.md)`,
+    '',
+    '## Writings',
+    '',
+    ...getWritings()
+      .filter((w) => w.langs.en)
+      .map((w) => {
+        const page = abs(articleUrl('en', w.slug));
+        const ai = w.hasAi ? ` ([AI version](${raw(w.folder)}))` : '';
+        return `- [${w.langs.en.title}](${page})${ai}${w.langs.en.subtitle ? `: ${w.langs.en.subtitle}` : ''}`;
+      }),
+    '',
+    '## Projects',
+    '',
+    ...t.projectList.map(([repo, name, desc]) => `- [${name}](${LINKS.github}/${repo}): ${desc}`),
+    '',
+  ];
+
+  return new Response(lines.join('\n'), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

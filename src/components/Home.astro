@@ -1,0 +1,120 @@
+---
+import Footer from './Footer.astro';
+import { T, LINKS, README_FILE, writingsUrl, articleUrl } from '../i18n.js';
+import { getWritings } from '../lib/writings.js';
+
+const { lang } = Astro.props;
+const t = T[lang];
+const writings = getWritings().filter((w) => w.langs[lang]);
+const latest = writings.slice(0, 6);
+const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architecture-handbook-${lang}`;
+---
+
+<header class="hero">
+  <img class="avatar" src="/profile.jpg" alt="Carlos Zanoveli" width="120" height="120" />
+  <h1>Carlos Zanoveli</h1>
+  <p class="role">{t.title}</p>
+  <p class="links">
+    <a href={LINKS.linkedin}>LinkedIn</a>
+    <span>|</span>
+    <a href={LINKS.github}>GitHub</a>
+    <span>|</span>
+    <a href={LINKS.medium}>Medium</a>
+    <span>|</span>
+    <a href={LINKS.substack}>Substack</a>
+    <span>|</span>
+    <a href={LINKS.email}>Email</a>
+  </p>
+</header>
+
+<main>
+  <section>
+    <h2>{t.about}</h2>
+    {t.aboutText.map((p) => <p>{p}</p>)}
+    <p>
+      {t.education} <a href={LINKS.linkedin}>{t.career} →</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>{t.handbook}</h2>
+    <div class="handbook">
+      <a href={`${LINKS.handbookRepo}/blob/main/${README_FILE[lang]}`} class="cover">
+        <img src={`/handbook/${lang}.jpg`} alt={t.handbookTitle} width="120" height="192" loading="lazy" />
+      </a>
+      <div>
+        <p class="subtitle">{t.handbookSubtitle}</p>
+        <p>{t.handbookText}</p>
+        <p class="actions">
+          <a href={`${LINKS.handbookRepo}/blob/main/${README_FILE[lang]}`}>{t.readOnGithub}</a>
+          <span>·</span>
+          <a href={`${handbookBase}.pdf`}>PDF</a>
+          <span>·</span>
+          <a href={`${handbookBase}.epub`}>EPUB</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section>
+      <h2>{t.writings}</h2>
+      <ul class="entries">
+        {latest.map((w) => (
+          <li>
+            <a href={articleUrl(lang, w.slug)}>{w.langs[lang].title}</a>
+            {w.langs[lang].subtitle && <span class="muted">{w.langs[lang].subtitle}</span>}
+          </li>
+        ))}
+      </ul>
+      <p><a href={writingsUrl(lang)}>{t.allWritings(writings.length)} →</a></p>
+    </section>
+  )}
+
+  <section>
+    <h2>{t.projects}</h2>
+    <ul class="entries">
+      {t.projectList.map(([repo, name, desc]) => (
+        <li>
+          <a href={`${LINKS.github}/${repo}`}>{name}</a>
+          <span class="muted">{desc}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</main>
+
+<Footer lang={lang} />
+
+<style>
+  .hero { text-align: center; margin-bottom: 1rem; }
+  .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--faint);
+  }
+  .hero h1 { font-size: 2.2rem; margin: 0.75rem 0 0.25rem; }
+  .role { color: var(--muted); margin: 0 0 0.75rem; }
+  .links { font-size: 0.95rem; }
+  .links span { color: var(--muted); margin: 0 0.35rem; }
+
+  .handbook { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .cover img {
+    display: block;
+    width: 120px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 18px #0008;
+  }
+  .handbook .subtitle { font-style: italic; color: var(--muted); }
+  .actions span { color: var(--muted); margin: 0 0.35rem; }
+  @media (max-width: 520px) {
+    .handbook { flex-direction: column; align-items: center; }
+  }
+
+  .entries { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .entries li { margin-bottom: 1rem; }
+  .entries li > span { display: block; font-size: 0.92rem; line-height: 1.5; }
+</style>

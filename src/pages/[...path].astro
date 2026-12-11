@@ -1,0 +1,66 @@
+---
+// Uma única rota gera todas as páginas: home, índice de escritos e artigos, nos 4 idiomas.
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import WritingsList from '../components/WritingsList.astro';
+import Article from '../components/Article.astro';
+import { LANGS, T, homeUrl, writingsUrl, articleUrl, routeParts } from '../i18n.js';
+import { getWritings } from '../lib/writings.js';
+
+export function getStaticPaths() {
+  const writings = getWritings();
+  const join = (...parts) => parts.filter(Boolean).join('/') || undefined;
+  const all = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(l)]));
+  const paths = [];
+
+  for (const lang of LANGS) {
+    const { prefix, section } = routeParts(lang);
+
+    paths.push({
+      params: { path: join(prefix) },
+      props: { view: 'home', lang, alternates: all(homeUrl) },
+    });
+
+    paths.push({
+      params: { path: join(prefix, section) },
+      props: { view: 'list', lang, alternates: all(writingsUrl) },
+    });
+
+    for (const w of writings) {
+      if (!w.langs[lang]) continue;
+      const alternates = Object.fromEntries(
+        LANGS.filter((l) => w.langs[l]).map((l) => [l, articleUrl(l, w.slug)])
+      );
+      paths.push({
+        params: { path: join(prefix, section, w.slug) },
+        props: { view: 'article', lang, alternates, writing: w },
+      });
+    }
+  }
+  return paths;
+}
+
+const { view, lang, alternates, writing } = Astro.props;
+const t = T[lang];
+const name = 'Carlos Zanoveli';
+
+let title, description, ogType;
+if (view === 'home') {
+  title = `${name} | ${t.title}`;
+  description = t.metaDescription;
+} else if (view === 'list') {
+  title = `${t.writings} | ${name}`;
+  description = t.writingsIntro;
+} else {
+  const a = writing.langs[lang];
+  title = `${a.title} | ${name}`;
+  description = a.subtitle || t.metaDescription;
+  ogType = 'article';
+}
+---
+
+<Base lang={lang} title={title} description={description} alternates={alternates} ogType={ogType}>
+  {view === 'home' && <Home lang={lang} />}
+  {view === 'list' && <WritingsList lang={lang} />}
+  {view === 'article' && <Article lang={lang} writing={writing} />}
+</Base>
