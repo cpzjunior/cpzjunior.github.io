@@ -3,3 +3,4 @@ dist/
 .astro/
 .content/
 .DS_Store
+.env

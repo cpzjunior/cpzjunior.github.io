@@ -47,6 +47,7 @@ jobs:
         env:
           WRITINGS_DIR: .content/writings
           BOOKMARKS_DIR: .content/bookmarks
+          WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

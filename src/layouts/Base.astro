@@ -1,5 +1,6 @@
 ---
 import { LANG_BAR } from '../i18n.js';
+import Feedback from '../components/Feedback.astro';
 
 const { lang, title, description, alternates = {}, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -46,6 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       ))}
     </nav>
     <slot />
+    <Feedback lang={lang} />
   </body>
 </html>
 
