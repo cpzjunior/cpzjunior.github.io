@@ -5,7 +5,7 @@
 
 Source code of my personal website: [cpzjunior.github.io](https://cpzjunior.github.io).
 
-The site brings together a short introduction, the Decision Architecture Handbook, my writings, and my open projects, in English, Spanish, Italian, and Brazilian Portuguese. My full career history lives on [LinkedIn](https://www.linkedin.com/in/cpzjunior), so it is not repeated here.
+The site brings together a short introduction, the Decision Architecture Handbook, my writings, a searchable page of my bookmarks, and my open projects, in English, Spanish, Italian, and Brazilian Portuguese. My full career history lives on [LinkedIn](https://www.linkedin.com/in/cpzjunior), so it is not repeated here.
 
 It is built with [Astro](https://astro.build) as a static site and published to GitHub Pages by GitHub Actions.
 
@@ -15,9 +15,10 @@ It is built with [Astro](https://astro.build) as a static site and published to 
 |---|---|
 | `src/i18n.js` | Languages, routes, and every text on the site: about, handbook, projects, and interface labels. |
 | `src/lib/writings.js` | Reads the articles from the [writings](https://github.com/cpzjunior/writings) repository at build time. |
-| `src/pages/[...path].astro` | Single route that generates the home page, the writings index, and each article in every language. |
+| `src/lib/bookmarks.js` | Reads the links from the [bookmarks](https://github.com/cpzjunior/bookmarks) repository at build time. |
+| `src/pages/[...path].astro` | Single route that generates the home page, the writings index, each article, and the bookmarks page in every language. |
 | `src/pages/llms.txt.js` | Generates `/llms.txt`, a summary of the site for AI systems. |
-| `src/components/` | Home page, writings index, article, and footer. |
+| `src/components/` | Home page, writings index, article, bookmarks search, and footer. |
 | `src/layouts/Base.astro` | Base HTML, metadata, language bar, and global styles. |
 | `public/` | Profile photo, handbook covers, and favicon. |
 | `.github/workflows/deploy.yml` | Build and deployment to GitHub Pages. |
@@ -49,13 +50,23 @@ Articles are not stored in this repository. At build time, the site reads [cpzju
 1. Push the new folder to the writings repository.
 2. In this repository, go to **Actions → Deploy → Run workflow**.
 
+## Bookmarks
+
+The bookmarks are not stored in this repository either. At build time, the site reads [cpzjunior/bookmarks](https://github.com/cpzjunior/bookmarks) and generates a search page at `/bookmarks/` (`/es/marcadores/`, `/it/segnalibri/`, `/pt-br/favoritos/`):
+
+- Each folder's `README.md` (English) and `README.pt-BR.md` (Portuguese) are read; Spanish and Italian use the English descriptions.
+- Entries are grouped by subject. Media folders (`articles`, `videos`) are merged into the matching subject.
+- The search runs in the browser, ignores accents, and matches both languages. Filters by type, subject, and content language are kept in the URL (`?q=postgres&type=videos&lang=pt`).
+
+To publish new bookmarks, push them to the bookmarks repository and run **Actions → Deploy → Run workflow** here.
+
 ## AI-readable content
 
 `/llms.txt` follows the same approach as my other repositories: it describes the site and links each article to its `README.ai.md`, a compressed English representation that reduces the amount of text AI systems need to process.
 
 ## Running locally
 
-Clone the writings repository next to this one (`../writings`) and run:
+Clone the writings and bookmarks repositories next to this one (`../writings`, `../bookmarks`) and run:
 
 ```bash
 npm install
@@ -63,11 +74,13 @@ npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 ```
 
-To read the articles from another folder, set `WRITINGS_DIR`:
+To read the articles or bookmarks from another folder, set `WRITINGS_DIR` or `BOOKMARKS_DIR`:
 
 ```bash
-WRITINGS_DIR=/path/to/writings npm run build
+WRITINGS_DIR=/path/to/writings BOOKMARKS_DIR=/path/to/bookmarks npm run build
 ```
+
+Without the bookmarks folder, the site is built without the bookmarks page.
 
 ## Deployment
 

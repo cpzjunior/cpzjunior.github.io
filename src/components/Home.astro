@@ -1,12 +1,14 @@
 ---
 import Footer from './Footer.astro';
-import { T, LINKS, README_FILE, writingsUrl, articleUrl } from '../i18n.js';
+import { T, LINKS, README_FILE, writingsUrl, articleUrl, bookmarksUrl } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
+import { getBookmarks } from '../lib/bookmarks.js';
 
 const { lang } = Astro.props;
 const t = T[lang];
 const writings = getWritings().filter((w) => w.langs[lang]);
 const latest = writings.slice(0, 6);
+const bookmarks = getBookmarks(lang);
 // Links e projetos sempre em ordem alfabética.
 const social = [
   ['Email', LINKS.email],
@@ -77,6 +79,18 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
     </section>
   )}
 
+  {bookmarks && (
+    <section>
+      <h2>{t.bookmarks}</h2>
+      <p>{t.bookmarksHomeText}</p>
+      <form class="bm-search" role="search" action={bookmarksUrl(lang)} method="get">
+        <input type="search" name="q" placeholder={t.bookmarksPlaceholder} aria-label={t.bookmarksSearch} />
+        <button type="submit">{t.bookmarksSearch}</button>
+      </form>
+      <p><a href={bookmarksUrl(lang)}>{t.bookmarksCount(bookmarks.total, bookmarks.total)} →</a></p>
+    </section>
+  )}
+
   <section>
     <h2>{t.projects}</h2>
     <ul class="entries">
@@ -120,6 +134,22 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
   @media (max-width: 520px) {
     .handbook { flex-direction: column; align-items: center; }
   }
+
+  .bm-search { display: flex; gap: 0.5rem; margin: 0 0 1rem; }
+  .bm-search input,
+  .bm-search button {
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--fg);
+    background: #1c1c20;
+    border: 1px solid var(--faint);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+  }
+  .bm-search input { flex: 1; min-width: 0; }
+  .bm-search input:focus { outline: 2px solid #7aa7ff66; outline-offset: 1px; border-color: var(--accent); }
+  .bm-search button { cursor: pointer; color: var(--accent); }
+  .bm-search button:hover { border-color: var(--accent); }
 
   .entries { list-style: none; padding: 0; margin: 0 0 1rem; }
   .entries li { margin-bottom: 1rem; }

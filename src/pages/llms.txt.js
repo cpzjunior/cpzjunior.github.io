@@ -1,5 +1,5 @@
 // /llms.txt: resumo do site para sistemas de IA, apontando para as versões README.ai.md.
-import { LINKS, T, articleUrl } from '../i18n.js';
+import { LINKS, T, articleUrl, bookmarksUrl } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
 
 export function GET({ site }) {
@@ -28,6 +28,11 @@ export function GET({ site }) {
     '',
     `- [Repository](${LINKS.handbookRepo}): ${t.handbookSubtitle}`,
     `- [AI version](https://raw.githubusercontent.com/cpzjunior/decision-architecture-handbook/main/README.ai.md)`,
+    '',
+    '## Bookmarks',
+    '',
+    `- [Searchable bookmarks](${abs(bookmarksUrl('en'))}): ${t.bookmarksIntro}`,
+    `- [Repository](${LINKS.bookmarksRepo}): Markdown source, in English and Brazilian Portuguese.`,
     '',
     '## Writings',
     '',

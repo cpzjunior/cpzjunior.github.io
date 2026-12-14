@@ -16,6 +16,10 @@ export const writingsUrl = (lang) => `${PREFIX[lang]}/${SECTION[lang]}/`;
 export const articleUrl = (lang, slug) => `${PREFIX[lang]}/${SECTION[lang]}/${slug}/`;
 export const routeParts = (lang) => ({ prefix: PREFIX[lang].replace('/', ''), section: SECTION[lang] });
 
+const BOOKMARKS_SECTION = { 'pt-BR': 'favoritos', en: 'bookmarks', es: 'marcadores', it: 'segnalibri' };
+export const bookmarksUrl = (lang) => `${PREFIX[lang]}/${BOOKMARKS_SECTION[lang]}/`;
+export const bookmarksSection = (lang) => BOOKMARKS_SECTION[lang];
+
 export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/cpzjunior',
   github: 'https://github.com/cpzjunior',
@@ -24,6 +28,7 @@ export const LINKS = {
   email: 'mailto:cpzjunior@gmail.com',
   writingsRepo: 'https://github.com/cpzjunior/writings',
   handbookRepo: 'https://github.com/cpzjunior/decision-architecture-handbook',
+  bookmarksRepo: 'https://github.com/cpzjunior/bookmarks',
   siteRepo: 'https://github.com/cpzjunior/cpzjunior.github.io',
 };
 
@@ -37,6 +42,23 @@ export const README_FILE = {
 
 export const T = {
   'pt-BR': {
+    bookmarksMedia: { articles: 'Artigos', videos: 'Vídeos' },
+    bookmarks: 'Favoritos',
+    bookmarksIntro: 'Coleção curada de links, ferramentas, referências, artigos e vídeos que merecem ser descobertos e guardados.',
+    bookmarksHomeText: 'Pesquise na minha coleção curada de ferramentas, repositórios, artigos e vídeos.',
+    bookmarksPlaceholder: 'Pesquisar por nome, assunto ou descrição…',
+    bookmarksSearch: 'Pesquisar',
+    bookmarksAllTypes: 'Todos os tipos',
+    bookmarksResources: 'Ferramentas e sites',
+    bookmarksAllSubjects: 'Todos os assuntos',
+    bookmarksAnyLang: 'Qualquer idioma',
+    bookmarksPt: 'Conteúdo em português',
+    bookmarksEn: 'Conteúdo em inglês',
+    bookmarksCount: (n, total) => (n === total ? `${total} favoritos` : `${n} de ${total} favoritos`),
+    bookmarksEmpty: 'Nenhum favorito encontrado. Tente outras palavras ou limpe os filtros.',
+    bookmarksClear: 'Limpar filtros',
+    bookmarksNote: '',
+    bookmarksSource: 'Coleção mantida no',
     title: 'Arquiteto de soluções e líder técnico',
     metaDescription:
       'Carlos Zanoveli: arquiteto de soluções e líder técnico. Escritos sobre arquitetura, inteligência artificial, gestão, empreendedorismo e decisões.',
@@ -80,6 +102,23 @@ export const T = {
   },
 
   en: {
+    bookmarksMedia: { articles: 'Articles', videos: 'Videos' },
+    bookmarks: 'Bookmarks',
+    bookmarksIntro: 'A curated collection of links, tools, references, articles, and videos worth discovering and keeping.',
+    bookmarksHomeText: 'Search my curated collection of tools, repositories, articles, and videos.',
+    bookmarksPlaceholder: 'Search by name, subject, or description…',
+    bookmarksSearch: 'Search',
+    bookmarksAllTypes: 'All types',
+    bookmarksResources: 'Tools and websites',
+    bookmarksAllSubjects: 'All subjects',
+    bookmarksAnyLang: 'Any language',
+    bookmarksPt: 'Portuguese content',
+    bookmarksEn: 'English content',
+    bookmarksCount: (n, total) => (n === total ? `${total} bookmarks` : `${n} of ${total} bookmarks`),
+    bookmarksEmpty: 'No bookmarks found. Try other words or clear the filters.',
+    bookmarksClear: 'Clear filters',
+    bookmarksNote: '',
+    bookmarksSource: 'Collection maintained on',
     title: 'Solutions architect and technical leader',
     metaDescription:
       'Carlos Zanoveli: solutions architect and technical leader. Writings on architecture, artificial intelligence, management, entrepreneurship, and decisions.',
@@ -123,6 +162,23 @@ export const T = {
   },
 
   es: {
+    bookmarksMedia: { articles: 'Artículos', videos: 'Vídeos' },
+    bookmarks: 'Marcadores',
+    bookmarksIntro: 'Colección curada de enlaces, herramientas, referencias, artículos y vídeos que vale la pena descubrir y guardar.',
+    bookmarksHomeText: 'Busca en mi colección curada de herramientas, repositorios, artículos y vídeos.',
+    bookmarksPlaceholder: 'Buscar por nombre, tema o descripción…',
+    bookmarksSearch: 'Buscar',
+    bookmarksAllTypes: 'Todos los tipos',
+    bookmarksResources: 'Herramientas y sitios',
+    bookmarksAllSubjects: 'Todos los temas',
+    bookmarksAnyLang: 'Cualquier idioma',
+    bookmarksPt: 'Contenido en portugués',
+    bookmarksEn: 'Contenido en inglés',
+    bookmarksCount: (n, total) => (n === total ? `${total} marcadores` : `${n} de ${total} marcadores`),
+    bookmarksEmpty: 'No se encontraron marcadores. Prueba con otras palabras o limpia los filtros.',
+    bookmarksClear: 'Limpiar filtros',
+    bookmarksNote: 'Las descripciones están en inglés. La búsqueda también acepta términos en portugués.',
+    bookmarksSource: 'Colección mantenida en',
     title: 'Arquitecto de soluciones y líder técnico',
     metaDescription:
       'Carlos Zanoveli: arquitecto de soluciones y líder técnico. Escritos sobre arquitectura, inteligencia artificial, gestión, emprendimiento y decisiones.',
@@ -166,6 +222,23 @@ export const T = {
   },
 
   it: {
+    bookmarksMedia: { articles: 'Articoli', videos: 'Video' },
+    bookmarks: 'Segnalibri',
+    bookmarksIntro: 'Una raccolta curata di link, strumenti, riferimenti, articoli e video che vale la pena scoprire e conservare.',
+    bookmarksHomeText: 'Cerca nella mia raccolta curata di strumenti, repository, articoli e video.',
+    bookmarksPlaceholder: 'Cerca per nome, argomento o descrizione…',
+    bookmarksSearch: 'Cerca',
+    bookmarksAllTypes: 'Tutti i tipi',
+    bookmarksResources: 'Strumenti e siti',
+    bookmarksAllSubjects: 'Tutti gli argomenti',
+    bookmarksAnyLang: 'Qualsiasi lingua',
+    bookmarksPt: 'Contenuti in portoghese',
+    bookmarksEn: 'Contenuti in inglese',
+    bookmarksCount: (n, total) => (n === total ? `${total} segnalibri` : `${n} di ${total} segnalibri`),
+    bookmarksEmpty: 'Nessun segnalibro trovato. Prova con altre parole o azzera i filtri.',
+    bookmarksClear: 'Azzera filtri',
+    bookmarksNote: 'Le descrizioni sono in inglese. La ricerca accetta anche termini in portoghese.',
+    bookmarksSource: 'Raccolta mantenuta su',
     title: 'Architetto di soluzioni e leader tecnico',
     metaDescription:
       "Carlos Zanoveli: architetto di soluzioni e leader tecnico. Scritti su architettura, intelligenza artificiale, management, imprenditorialità e decisioni.",

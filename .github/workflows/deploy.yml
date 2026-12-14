@@ -3,7 +3,8 @@ name: Deploy
 on:
   push:
     branches: [main]
-  # Rebuild manual (ex.: depois de publicar um artigo novo no repositório writings):
+  # Rebuild manual (ex.: depois de publicar um artigo novo no repositório writings
+  # ou de adicionar bookmarks no repositório bookmarks):
   # Actions → Deploy → Run workflow
   workflow_dispatch:
 
@@ -29,6 +30,12 @@ jobs:
           repository: cpzjunior/writings
           path: .content/writings
 
+      - name: Checkout dos bookmarks (cpzjunior/bookmarks)
+        uses: actions/checkout@v4
+        with:
+          repository: cpzjunior/bookmarks
+          path: .content/bookmarks
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -39,6 +46,7 @@ jobs:
       - run: npm run build
         env:
           WRITINGS_DIR: .content/writings
+          BOOKMARKS_DIR: .content/bookmarks
 
       - uses: actions/upload-pages-artifact@v3
         with:

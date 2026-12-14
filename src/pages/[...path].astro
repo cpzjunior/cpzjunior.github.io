@@ -4,8 +4,10 @@ import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import WritingsList from '../components/WritingsList.astro';
 import Article from '../components/Article.astro';
-import { LANGS, T, homeUrl, writingsUrl, articleUrl, routeParts } from '../i18n.js';
+import Bookmarks from '../components/Bookmarks.astro';
+import { LANGS, T, homeUrl, writingsUrl, articleUrl, bookmarksUrl, bookmarksSection, routeParts } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
+import { getBookmarks } from '../lib/bookmarks.js';
 
 export function getStaticPaths() {
   const writings = getWritings();
@@ -25,6 +27,13 @@ export function getStaticPaths() {
       params: { path: join(prefix, section) },
       props: { view: 'list', lang, alternates: all(writingsUrl) },
     });
+
+    if (getBookmarks(lang)) {
+      paths.push({
+        params: { path: join(prefix, bookmarksSection(lang)) },
+        props: { view: 'bookmarks', lang, alternates: all(bookmarksUrl) },
+      });
+    }
 
     for (const w of writings) {
       if (!w.langs[lang]) continue;
@@ -51,6 +60,9 @@ if (view === 'home') {
 } else if (view === 'list') {
   title = `${t.writings} | ${name}`;
   description = t.writingsIntro;
+} else if (view === 'bookmarks') {
+  title = `${t.bookmarks} | ${name}`;
+  description = t.bookmarksIntro;
 } else {
   const a = writing.langs[lang];
   title = `${a.title} | ${name}`;
@@ -63,4 +75,5 @@ if (view === 'home') {
   {view === 'home' && <Home lang={lang} />}
   {view === 'list' && <WritingsList lang={lang} />}
   {view === 'article' && <Article lang={lang} writing={writing} />}
+  {view === 'bookmarks' && <Bookmarks lang={lang} />}
 </Base>
