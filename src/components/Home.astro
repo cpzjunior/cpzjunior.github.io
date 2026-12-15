@@ -36,6 +36,7 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
 </header>
 
 <main>
+  <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Projects, Writings. -->
   <section>
     <h2>{t.about}</h2>
     {t.aboutText.map((p) => <p>{p}</p>)}
@@ -44,13 +45,26 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
     </p>
   </section>
 
+  {bookmarks && (
+    <section>
+      <h2>{t.bookmarks}</h2>
+      <p>{t.bookmarksHomeText}</p>
+      <form class="bm-search" role="search" action={bookmarksUrl(lang)} method="get">
+        <input type="search" name="q" placeholder={t.bookmarksPlaceholder} aria-label={t.bookmarksSearch} />
+        <button type="submit">{t.bookmarksSearch}</button>
+      </form>
+      <p><a href={bookmarksUrl(lang)}>{t.bookmarksCount(bookmarks.total, bookmarks.total)} →</a></p>
+    </section>
+  )}
+
   <section>
-    <h2>{t.handbook}</h2>
+    <h2>{t.books}</h2>
     <div class="handbook">
       <a href={`${LINKS.handbookRepo}/blob/main/${README_FILE[lang]}`} class="cover">
         <img src={`/handbook/${lang}.jpg`} alt={t.handbookTitle} width="120" height="192" loading="lazy" />
       </a>
       <div>
+        <h3>{t.handbookTitle}</h3>
         <p class="subtitle">{t.handbookSubtitle}</p>
         <p>{t.handbookText}</p>
         <p class="actions">
@@ -62,6 +76,18 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
         </p>
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>{t.projects}</h2>
+    <ul class="entries">
+      {projects.map(([repo, name, desc]) => (
+        <li>
+          <a href={`${LINKS.github}/${repo}`}>{name}</a>
+          <span class="muted">{desc}</span>
+        </li>
+      ))}
+    </ul>
   </section>
 
   {latest.length > 0 && (
@@ -78,30 +104,6 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
       <p><a href={writingsUrl(lang)}>{t.allWritings(writings.length)} →</a></p>
     </section>
   )}
-
-  {bookmarks && (
-    <section>
-      <h2>{t.bookmarks}</h2>
-      <p>{t.bookmarksHomeText}</p>
-      <form class="bm-search" role="search" action={bookmarksUrl(lang)} method="get">
-        <input type="search" name="q" placeholder={t.bookmarksPlaceholder} aria-label={t.bookmarksSearch} />
-        <button type="submit">{t.bookmarksSearch}</button>
-      </form>
-      <p><a href={bookmarksUrl(lang)}>{t.bookmarksCount(bookmarks.total, bookmarks.total)} →</a></p>
-    </section>
-  )}
-
-  <section>
-    <h2>{t.projects}</h2>
-    <ul class="entries">
-      {projects.map(([repo, name, desc]) => (
-        <li>
-          <a href={`${LINKS.github}/${repo}`}>{name}</a>
-          <span class="muted">{desc}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
 </main>
 
 <Footer lang={lang} />
@@ -129,6 +131,7 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
     border-radius: 4px;
     box-shadow: 0 4px 18px #0008;
   }
+  .handbook h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
   .handbook .subtitle { font-style: italic; color: var(--muted); }
   .actions span { color: var(--muted); margin: 0 0.35rem; }
   @media (max-width: 520px) {

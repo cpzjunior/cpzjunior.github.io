@@ -72,6 +72,7 @@ export const T = {
       'Sou formado em Ciência da Computação pela Unicamp, com MBAs em Gestão de Projetos (USP/Esalq) e Arquitetura de Soluções (FIAP).',
     career: 'Trajetória completa no LinkedIn',
     handbook: 'Guia de Arquitetura de Decisão',
+    books: 'Livros',
     handbookTitle: 'Guia de Arquitetura de Decisão',
     handbookSubtitle: 'Uma abordagem prática para estruturar, compreender, registrar e evoluir decisões.',
     handbookText:
@@ -86,6 +87,8 @@ export const T = {
     and: 'e no',
     projects: 'Projetos',
     projectList: [
+      ["paddle-grand-master", "Paddle Grand Master", "Jogo arcade inspirado no Pong, feito com MonoGame (C#/.NET), com campeonato, rivais com estilos próprios e código documentado como série didática."],
+      ["repo-sync", "repo-sync", "Módulo PowerShell para gerenciar vários repositórios Git de uma vez: status, pull em lote seguro e arquivos não commitados nem ignorados."],
       ['project-ideas', 'Project Ideas', 'Biblioteca aberta de ideias para jogos, negócios, serviços, iniciativas sem fins lucrativos e propostas legislativas.'],
       ['universum-arcanum', 'Universum Arcanum', 'Universo de fantasia sombria revelado por documentos escritos pelos próprios habitantes.'],
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Aplicação .NET 10 com APIs REST e MCP para dados históricos e geração de jogos das loterias brasileiras.'],
@@ -132,6 +135,7 @@ export const T = {
       'I hold a BSc in Computer Science from Unicamp and MBAs in Project Management (USP/Esalq) and Solutions Architecture (FIAP).',
     career: 'Full career history on LinkedIn',
     handbook: 'Decision Architecture Handbook',
+    books: 'Books',
     handbookTitle: 'Decision Architecture Handbook',
     handbookSubtitle: 'A practical approach to structuring, understanding, documenting, and evolving decisions.',
     handbookText:
@@ -146,6 +150,8 @@ export const T = {
     and: 'and',
     projects: 'Projects',
     projectList: [
+      ["paddle-grand-master", "Paddle Grand Master", "A Pong-inspired arcade game built with MonoGame (C#/.NET), with a championship, rivals with their own styles, and code documented as a teaching series."],
+      ["repo-sync", "repo-sync", "A PowerShell module for managing many Git repositories at once: status overview, safe bulk pull, and files neither committed nor ignored."],
       ['project-ideas', 'Project Ideas', 'An open library of ideas for games, businesses, services, nonprofit initiatives, and legislative proposals.'],
       ['universum-arcanum', 'Universum Arcanum', 'A dark fantasy universe revealed through documents written by its own inhabitants.'],
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'A .NET 10 application with REST APIs and MCP for Brazilian lottery history and game generation.'],
@@ -192,6 +198,7 @@ export const T = {
       'Soy licenciado en Ciencias de la Computación por la Unicamp, con MBA en Gestión de Proyectos (USP/Esalq) y en Arquitectura de Soluciones (FIAP).',
     career: 'Trayectoria completa en LinkedIn',
     handbook: 'Guía de Arquitectura de Decisiones',
+    books: 'Libros',
     handbookTitle: 'Guía de Arquitectura de Decisiones',
     handbookSubtitle: 'Un enfoque práctico para estructurar, comprender, registrar y evolucionar decisiones.',
     handbookText:
@@ -206,6 +213,8 @@ export const T = {
     and: 'y en',
     projects: 'Proyectos',
     projectList: [
+      ["paddle-grand-master", "Paddle Grand Master", "Juego arcade inspirado en Pong, hecho con MonoGame (C#/.NET), con campeonato, rivales con estilo propio y código documentado como serie didáctica."],
+      ["repo-sync", "repo-sync", "Módulo de PowerShell para gestionar varios repositorios Git a la vez: estado, pull en lote seguro y archivos ni confirmados ni ignorados."],
       ['project-ideas', 'Project Ideas', 'Biblioteca abierta de ideas para juegos, negocios, servicios, iniciativas sin fines de lucro y propuestas legislativas.'],
       ['universum-arcanum', 'Universum Arcanum', 'Universo de fantasía oscura revelado a través de documentos escritos por sus propios habitantes.'],
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Aplicación .NET 10 con APIs REST y MCP para datos históricos y generación de juegos de las loterías brasileñas.'],
@@ -252,6 +261,7 @@ export const T = {
       "Sono laureato in Informatica all'Unicamp, con MBA in Project Management (USP/Esalq) e in Architettura delle Soluzioni (FIAP).",
     career: 'Percorso completo su LinkedIn',
     handbook: "Guida all'Architettura delle Decisioni",
+    books: 'Libri',
     handbookTitle: "Guida all'Architettura delle Decisioni",
     handbookSubtitle: 'Un approccio pratico per strutturare, comprendere, documentare ed evolvere le decisioni.',
     handbookText:
@@ -266,6 +276,8 @@ export const T = {
     and: 'e su',
     projects: 'Progetti',
     projectList: [
+      ["paddle-grand-master", "Paddle Grand Master", "Gioco arcade ispirato a Pong, realizzato con MonoGame (C#/.NET), con campionato, rivali dallo stile proprio e codice documentato come serie didattica."],
+      ["repo-sync", "repo-sync", "Modulo PowerShell per gestire più repository Git insieme: stato, pull in blocco sicuro e file né committati né ignorati."],
       ['project-ideas', 'Project Ideas', 'Una biblioteca aperta di idee per giochi, aziende, servizi, iniziative non profit e proposte legislative.'],
       ['universum-arcanum', 'Universum Arcanum', 'Un universo dark fantasy rivelato attraverso documenti scritti dai suoi stessi abitanti.'],
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Applicazione .NET 10 con API REST e MCP per lo storico e la generazione di giocate delle lotterie brasiliane.'],
