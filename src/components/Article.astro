@@ -19,7 +19,7 @@ const repoBase = `${LINKS.writingsRepo}/blob/main/${writing.folder}`;
   <div class="prose" set:html={a.html} />
 
   <p class="source muted">
-    {t.sourceNote}
+    {t.sourceNote}{' '}
     <a href={`${repoBase}/${README_FILE[lang]}`}>GitHub</a>
     {writing.hasAi && (
       <>
