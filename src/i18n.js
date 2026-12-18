@@ -20,6 +20,9 @@ const BOOKMARKS_SECTION = { 'pt-BR': 'favoritos', en: 'bookmarks', es: 'marcador
 export const bookmarksUrl = (lang) => `${PREFIX[lang]}/${BOOKMARKS_SECTION[lang]}/`;
 export const bookmarksSection = (lang) => BOOKMARKS_SECTION[lang];
 
+// Site próprio, publicado pelo repositório tech-tools, com os mesmos idiomas.
+export const techToolsUrl = (lang) => `/tech-tools${PREFIX[lang]}/`;
+
 export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/cpzjunior',
   github: 'https://github.com/cpzjunior',
@@ -85,6 +88,8 @@ export const T = {
       'Textos sobre tecnologia, arquitetura de software, inteligência artificial, gestão, empreendedorismo e outros assuntos que considero valer a exploração.',
     alsoOn: 'Também publicados no',
     and: 'e no',
+    techToolsText: 'Ferramentas simples de tecnologia que rodam inteiramente no seu navegador: nada do que você digita ou gera é enviado para outro lugar.',
+    techToolsLink: 'Ver as ferramentas',
     projects: 'Projetos',
     projectList: [
       ["air-hockey-pro", "Air Hockey Pro", "Jogo arcade de hóquei no ar feito com MonoGame (C#/.NET), com carreira, mesas especiais, boosts e partidas rápidas."],
@@ -97,6 +102,7 @@ export const T = {
       ['project-ideas', 'Project Ideas', 'Biblioteca aberta de ideias para jogos, negócios, serviços, iniciativas sem fins lucrativos e propostas legislativas.'],
       ["repo-sync", "Repo Sync", "Módulo PowerShell para gerenciar vários repositórios Git de uma vez: status, pull em lote seguro e arquivos não commitados nem ignorados."],
       ['skills', 'Skills', 'Coleção de skills para agentes de IA, organizadas por domínio e compatíveis com o formato aberto Agent Skills.'],
+      ['tech-tools', 'Tech Tools', 'Ferramentas simples de tecnologia que rodam inteiramente no navegador, sem rastreamento e fáceis de adicionar a outros sites.'],
       ['universum-arcanum', 'Universum Arcanum', 'Universo de fantasia sombria revelado por documentos escritos pelos próprios habitantes.'],
       ["writings", "Writings", "Os escritos deste site, com o original em português, traduções e versões comprimidas para IA."],
     ],
@@ -152,6 +158,8 @@ export const T = {
       'Writings on technology, software architecture, artificial intelligence, management, entrepreneurship, and other subjects I find worth exploring.',
     alsoOn: 'Also published on',
     and: 'and',
+    techToolsText: 'Simple technology tools that run entirely in your browser: nothing you enter or generate is sent anywhere.',
+    techToolsLink: 'See the tools',
     projects: 'Projects',
     projectList: [
       ["air-hockey-pro", "Air Hockey Pro", "An air hockey arcade game built with MonoGame (C#/.NET), featuring a career mode, special tables, boost shots, and quick matches."],
@@ -164,6 +172,7 @@ export const T = {
       ['project-ideas', 'Project Ideas', 'An open library of ideas for games, businesses, services, nonprofit initiatives, and legislative proposals.'],
       ["repo-sync", "Repo Sync", "A PowerShell module for managing many Git repositories at once: status overview, safe bulk pull, and files neither committed nor ignored."],
       ['skills', 'Skills', 'A collection of agent skills organized by domain and compatible with the open Agent Skills format.'],
+      ['tech-tools', 'Tech Tools', 'Simple technology tools that run entirely in the browser, with no tracking, and are easy to add to other sites.'],
       ['universum-arcanum', 'Universum Arcanum', 'A dark fantasy universe revealed through documents written by its own inhabitants.'],
       ["writings", "Writings", "The writings on this site, with the Portuguese originals, translations, and compressed versions for AI."],
     ],
@@ -219,6 +228,8 @@ export const T = {
       'Textos sobre tecnología, arquitectura de software, inteligencia artificial, gestión, emprendimiento y otros temas que considero dignos de explorar.',
     alsoOn: 'También publicados en',
     and: 'y en',
+    techToolsText: 'Herramientas tecnológicas sencillas que funcionan por completo en tu navegador: nada de lo que introduces o generas se envía a ningún sitio.',
+    techToolsLink: 'Ver las herramientas',
     projects: 'Proyectos',
     projectList: [
       ["air-hockey-pro", "Air Hockey Pro", "Juego arcade de hockey de aire hecho con MonoGame (C#/.NET), con modo carrera, mesas especiales, tiros potenciados y partidas rápidas."],
@@ -231,6 +242,7 @@ export const T = {
       ['project-ideas', 'Project Ideas', 'Biblioteca abierta de ideas para juegos, negocios, servicios, iniciativas sin fines de lucro y propuestas legislativas.'],
       ["repo-sync", "Repo Sync", "Módulo de PowerShell para gestionar varios repositorios Git a la vez: estado, pull en lote seguro y archivos ni confirmados ni ignorados."],
       ['skills', 'Skills', 'Colección de skills para agentes de IA, organizadas por dominio y compatibles con el formato abierto Agent Skills.'],
+      ['tech-tools', 'Tech Tools', 'Herramientas tecnológicas sencillas que funcionan por completo en el navegador, sin rastreo y fáciles de añadir a otros sitios.'],
       ['universum-arcanum', 'Universum Arcanum', 'Universo de fantasía oscura revelado a través de documentos escritos por sus propios habitantes.'],
       ["writings", "Writings", "Los escritos de este sitio, con el original en portugués, traducciones y versiones comprimidas para IA."],
     ],
@@ -286,6 +298,8 @@ export const T = {
       "Testi su tecnologia, architettura software, intelligenza artificiale, management, imprenditorialità e altri temi che ritengo valga la pena esplorare.",
     alsoOn: 'Pubblicati anche su',
     and: 'e su',
+    techToolsText: 'Semplici strumenti tecnologici che funzionano interamente nel tuo browser: nulla di ciò che inserisci o generi viene inviato altrove.',
+    techToolsLink: 'Vedi gli strumenti',
     projects: 'Progetti',
     projectList: [
       ["air-hockey-pro", "Air Hockey Pro", "Gioco arcade di air hockey realizzato con MonoGame (C#/.NET), con carriera, tavoli speciali, colpi potenziati e partite rapide."],
@@ -298,6 +312,7 @@ export const T = {
       ['project-ideas', 'Project Ideas', 'Una biblioteca aperta di idee per giochi, aziende, servizi, iniziative non profit e proposte legislative.'],
       ["repo-sync", "Repo Sync", "Modulo PowerShell per gestire più repository Git insieme: stato, pull in blocco sicuro e file né committati né ignorati."],
       ['skills', 'Skills', 'Una raccolta di skill per agenti IA, organizzate per dominio e compatibili con il formato aperto Agent Skills.'],
+      ['tech-tools', 'Tech Tools', 'Semplici strumenti tecnologici che funzionano interamente nel browser, senza tracciamento e facili da aggiungere ad altri siti.'],
       ['universum-arcanum', 'Universum Arcanum', 'Un universo dark fantasy rivelato attraverso documenti scritti dai suoi stessi abitanti.'],
       ["writings", "Writings", "Gli scritti di questo sito, con gli originali in portoghese, le traduzioni e le versioni compresse per l'IA."],
     ],

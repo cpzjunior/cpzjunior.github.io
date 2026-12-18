@@ -1,6 +1,6 @@
 ---
 import Footer from './Footer.astro';
-import { T, LINKS, README_FILE, writingsUrl, articleUrl, bookmarksUrl } from '../i18n.js';
+import { T, LINKS, README_FILE, writingsUrl, articleUrl, bookmarksUrl, techToolsUrl } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
 import { getBookmarks } from '../lib/bookmarks.js';
 
@@ -36,7 +36,7 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
 </header>
 
 <main>
-  <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Projects, Writings. -->
+  <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Projects, Tech Tools, Writings. -->
   <section>
     <h2>{t.about}</h2>
     {t.aboutText.map((p) => <p>{p}</p>)}
@@ -91,6 +91,12 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
         </li>
       ))}
     </ul>
+  </section>
+
+  <section>
+    <h2>Tech Tools</h2>
+    <p>{t.techToolsText}</p>
+    <p><a href={techToolsUrl(lang)}>{t.techToolsLink} →</a></p>
   </section>
 
   {latest.length > 0 && (
