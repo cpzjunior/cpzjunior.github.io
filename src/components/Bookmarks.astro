@@ -1,5 +1,6 @@
 ---
 import Footer from './Footer.astro';
+import SearchScript from './SearchScript.astro';
 import { T, LINKS, homeUrl } from '../i18n.js';
 import { getBookmarks } from '../lib/bookmarks.js';
 
@@ -12,34 +13,34 @@ const typeLabel = Object.fromEntries(data.media.map((m) => [m.key, mediaName(m)]
 
 <p class="back"><a href={homeUrl(lang)}>← Carlos Zanoveli</a></p>
 
-<main>
+<main class="search-page">
   <h1>{t.bookmarks}</h1>
   <p class="muted intro">
     {`${t.bookmarksIntro} ${t.bookmarksSource} `}<a href={LINKS.bookmarksRepo}>GitHub</a>.
     {t.bookmarksNote && <><br />{t.bookmarksNote}</>}
   </p>
 
-  <form class="search" role="search" id="bm-form" action="" method="get">
+  <form class="search" role="search" id="search-form" action="" method="get">
     <input
       type="search"
       name="q"
-      id="bm-q"
+      id="search-q"
       placeholder={t.bookmarksPlaceholder}
       aria-label={t.bookmarksSearch}
       autocomplete="off"
       spellcheck="false"
     />
     <div class="filters">
-      <select name="type" id="bm-type" aria-label={t.bookmarksAllTypes}>
+      <select name="type" aria-label={t.bookmarksAllTypes}>
         <option value="">{t.bookmarksAllTypes}</option>
         <option value="resource">{t.bookmarksResources}</option>
         {data.media.map((m) => <option value={m.key}>{mediaName(m)}</option>)}
       </select>
-      <select name="subject" id="bm-subject" aria-label={t.bookmarksAllSubjects}>
+      <select name="subject" aria-label={t.bookmarksAllSubjects}>
         <option value="">{t.bookmarksAllSubjects}</option>
         {data.groups.map((g) => <option value={g.key}>{g.title}</option>)}
       </select>
-      <select name="lang" id="bm-lang" aria-label={t.bookmarksAnyLang}>
+      <select name="lang" aria-label={t.bookmarksAnyLang}>
         <option value="">{t.bookmarksAnyLang}</option>
         <option value="pt">🇧🇷 {t.bookmarksPt}</option>
         <option value="en">🇺🇸 {t.bookmarksEn}</option>
@@ -48,11 +49,11 @@ const typeLabel = Object.fromEntries(data.media.map((m) => [m.key, mediaName(m)]
   </form>
 
   <p class="status muted" aria-live="polite">
-    <span id="bm-count">{t.bookmarksCount(data.total, data.total)}</span>
-    <button type="button" id="bm-clear" hidden>{t.bookmarksClear}</button>
+    <span id="search-count">{t.bookmarksCount(data.total, data.total)}</span>
+    <button type="button" id="search-clear" hidden>{t.bookmarksClear}</button>
   </p>
 
-  <div id="bm-results">
+  <div id="search-results">
     {data.groups.map((g) => (
       <section class="group" data-subject={g.key}>
         <h2>{g.title}</h2>
@@ -69,137 +70,15 @@ const typeLabel = Object.fromEntries(data.media.map((m) => [m.key, mediaName(m)]
     ))}
   </div>
 
-  <p id="bm-empty" class="muted" hidden>{t.bookmarksEmpty}</p>
+  <p id="search-empty" class="muted" hidden>{t.bookmarksEmpty}</p>
 </main>
 
 <Footer lang={lang} />
 
-<script is:inline define:vars={{ partialTpl: t.bookmarksCount('{n}', '{total}'), fullText: t.bookmarksCount(data.total, data.total), total: data.total }}>
-  (() => {
-    const $ = (id) => document.getElementById(id);
-    const form = $('bm-form'), q = $('bm-q'), type = $('bm-type'), subject = $('bm-subject'), clang = $('bm-lang');
-    const count = $('bm-count'), empty = $('bm-empty'), clear = $('bm-clear');
-    const groups = [...document.querySelectorAll('#bm-results .group')];
-    const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-    // Índice de busca pré-normalizado.
-    const rows = groups.flatMap((g) =>
-      [...g.querySelectorAll('li')].map((li) => ({
-        li, g, type: li.dataset.type, lang: li.dataset.lang,
-        s: norm([li.textContent, li.querySelector('a').href, g.querySelector('h2').textContent, li.dataset.alt].join(' ')),
-      }))
-    );
-
-    const fmtCount = (n) => (n === total ? fullText : partialTpl.replace('{n}', n).replace('{total}', total));
-
-    function apply(push) {
-      const terms = norm(q.value).split(/\s+/).filter(Boolean);
-      const f = { type: type.value, subject: subject.value, lang: clang.value };
-      let n = 0;
-      const visibleGroups = new Set();
-      for (const r of rows) {
-        const ok =
-          (!f.type || r.type === f.type) &&
-          (!f.subject || r.g.dataset.subject === f.subject) &&
-          (!f.lang || r.lang === f.lang) &&
-          terms.every((t) => r.s.includes(t));
-        r.li.hidden = !ok;
-        if (ok) { n++; visibleGroups.add(r.g); }
-      }
-      for (const g of groups) g.hidden = !visibleGroups.has(g);
-      count.textContent = fmtCount(n);
-      empty.hidden = n > 0;
-      const active = terms.length || f.type || f.subject || f.lang;
-      clear.hidden = !active;
-
-      if (push) {
-        const p = new URLSearchParams();
-        if (q.value.trim()) p.set('q', q.value.trim());
-        for (const [k, v] of Object.entries(f)) if (v) p.set(k, v);
-        const qs = p.toString();
-        history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
-      }
-    }
-
-    // Estado inicial a partir da URL (?q=...&type=...&subject=...&lang=...).
-    const params = new URLSearchParams(location.search);
-    q.value = params.get('q') || '';
-    for (const [el, k] of [[type, 'type'], [subject, 'subject'], [clang, 'lang']]) {
-      const v = params.get(k);
-      if (v && [...el.options].some((o) => o.value === v)) el.value = v;
-    }
-
-    let timer;
-    q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply(true), 80); });
-    for (const el of [type, subject, clang]) el.addEventListener('change', () => apply(true));
-    form.addEventListener('submit', (e) => { e.preventDefault(); apply(true); });
-    clear.addEventListener('click', () => {
-      q.value = ''; type.value = ''; subject.value = ''; clang.value = '';
-      apply(true); q.focus();
-    });
-
-    // "/" foca a busca; Esc limpa o texto.
-    document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== q && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
-        e.preventDefault(); q.focus();
-      }
-    });
-    q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; apply(true); } });
-
-    apply(false);
-    if (!q.value && matchMedia('(min-width: 720px)').matches) q.focus();
-  })();
-</script>
+<SearchScript total={data.total} count={t.bookmarksCount} searchUrl />
 
 <style>
   .back { font-size: 0.9rem; margin: 0 0 2rem; }
   h1 { font-size: 2rem; margin: 0 0 0.75rem; }
-  .intro { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
-
-  .search { margin: 2rem 0 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-  .search input,
-  .search select {
-    font: inherit;
-    color: var(--fg);
-    background: #1c1c20;
-    border: 1px solid var(--faint);
-    border-radius: 6px;
-  }
-  .search input {
-    width: 100%;
-    padding: 0.7rem 0.9rem;
-    font-size: 1.05rem;
-  }
-  .search input:focus,
-  .search select:focus { outline: 2px solid #7aa7ff66; outline-offset: 1px; border-color: var(--accent); }
-  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .filters select {
-    flex: 1 1 10rem;
-    min-width: 0;
-    width: 100%;
-    text-overflow: ellipsis;
-    padding: 0.45rem 0.6rem;
-    font-size: 0.9rem;
-  }
-
-  .status { font-size: 0.85rem; display: flex; gap: 0.75rem; align-items: baseline; margin-bottom: 1.5rem; }
-  .status button {
-    font: inherit;
-    color: var(--accent);
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-  }
-  .status button:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-  .group h2 { font-size: 1.15rem; margin: 2.25rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--faint); }
-  .entries { list-style: none; padding: 0; margin: 0; }
-  .entries li { margin-bottom: 1rem; }
-  .entries li > a { font-weight: 550; overflow-wrap: anywhere; }
   .flag { margin-right: 0.4rem; }
-  .desc { display: block; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
-  .desc :global(code) { font-size: 0.88em; background: #ffffff10; padding: 0.05em 0.3em; border-radius: 4px; }
-  .meta { display: block; font-size: 0.75rem; color: var(--muted); opacity: 0.7; margin-top: 0.15rem; }
-  [hidden] { display: none !important; }
 </style>

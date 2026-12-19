@@ -20,6 +20,10 @@ const BOOKMARKS_SECTION = { 'pt-BR': 'favoritos', en: 'bookmarks', es: 'marcador
 export const bookmarksUrl = (lang) => `${PREFIX[lang]}/${BOOKMARKS_SECTION[lang]}/`;
 export const bookmarksSection = (lang) => BOOKMARKS_SECTION[lang];
 
+const IDEAS_SECTION = { 'pt-BR': 'ideias', en: 'ideas', es: 'ideas', it: 'idee' };
+export const ideasUrl = (lang) => `${PREFIX[lang]}/${IDEAS_SECTION[lang]}/`;
+export const ideasSection = (lang) => IDEAS_SECTION[lang];
+
 // Site próprio, publicado pelo repositório tech-tools, com os mesmos idiomas.
 export const techToolsUrl = (lang) => `/tech-tools${PREFIX[lang]}/`;
 
@@ -32,6 +36,7 @@ export const LINKS = {
   writingsRepo: 'https://github.com/cpzjunior/writings',
   handbookRepo: 'https://github.com/cpzjunior/decision-architecture-handbook',
   bookmarksRepo: 'https://github.com/cpzjunior/bookmarks',
+  ideasRepo: 'https://github.com/cpzjunior/project-ideas',
   siteRepo: 'https://github.com/cpzjunior/cpzjunior.github.io',
 };
 
@@ -62,6 +67,18 @@ export const T = {
     bookmarksClear: 'Limpar filtros',
     bookmarksNote: '',
     bookmarksSource: 'Coleção mantida no',
+    ideas: 'Ideias de Projetos',
+    ideasIntro: 'Biblioteca aberta de ideias para jogos, negócios, serviços, iniciativas sem fins lucrativos e propostas legislativas.',
+    ideasHomeText: 'Pesquise na minha biblioteca aberta de ideias para jogos, serviços, iniciativas sociais e propostas legislativas.',
+    ideasPlaceholder: 'Pesquisar por título ou descrição…',
+    ideasAllCategories: 'Todas as categorias',
+    ideasCategories: { 'game-concepts': 'Conceitos de jogos', 'game-mechanics': 'Mecânicas de jogos', legislative: 'Propostas legislativas', 'non-profit': 'Sem fins lucrativos', services: 'Serviços' },
+    ideasAllLevels: 'Todos os níveis',
+    ideasLevels: { beginner: 'Iniciante', advanced: 'Avançado' },
+    ideasCount: (n, total) => (n === total ? `${total} ideias` : `${n} de ${total} ideias`),
+    ideasEmpty: 'Nenhuma ideia encontrada. Tente outras palavras ou limpe os filtros.',
+    ideasNote: '',
+    ideasSource: 'Biblioteca mantida no',
     title: 'Arquiteto de soluções e líder técnico',
     metaDescription:
       'Carlos Zanoveli: arquiteto de soluções e líder técnico. Escritos sobre arquitetura, inteligência artificial, gestão, empreendedorismo e decisões.',
@@ -84,6 +101,10 @@ export const T = {
     writings: 'Escritos',
     latest: 'Mais recentes',
     allWritings: (n) => `Ver todos os ${n} escritos`,
+    writingsPlaceholder: 'Pesquisar por título, subtítulo ou resumo…',
+    writingsCount: (n, total) => (n === total ? `${total} escritos` : `${n} de ${total} escritos`),
+    writingsEmpty: 'Nenhum escrito encontrado. Tente outras palavras.',
+    writingsClear: 'Limpar pesquisa',
     writingsIntro:
       'Textos sobre tecnologia, arquitetura de software, inteligência artificial, gestão, empreendedorismo e outros assuntos que considero valer a exploração.',
     alsoOn: 'Também publicados no',
@@ -132,6 +153,18 @@ export const T = {
     bookmarksClear: 'Clear filters',
     bookmarksNote: '',
     bookmarksSource: 'Collection maintained on',
+    ideas: 'Project Ideas',
+    ideasIntro: 'An open library of ideas for games, businesses, services, nonprofit initiatives, and legislative proposals.',
+    ideasHomeText: 'Search my open library of ideas for games, services, social initiatives, and legislative proposals.',
+    ideasPlaceholder: 'Search by title or description…',
+    ideasAllCategories: 'All categories',
+    ideasCategories: { 'game-concepts': 'Game concepts', 'game-mechanics': 'Game mechanics', legislative: 'Legislative proposals', 'non-profit': 'Nonprofit', services: 'Services' },
+    ideasAllLevels: 'All levels',
+    ideasLevels: { beginner: 'Beginner', advanced: 'Advanced' },
+    ideasCount: (n, total) => (n === total ? `${total} ideas` : `${n} of ${total} ideas`),
+    ideasEmpty: 'No ideas found. Try other words or clear the filters.',
+    ideasNote: '',
+    ideasSource: 'Library maintained on',
     title: 'Solutions architect and technical leader',
     metaDescription:
       'Carlos Zanoveli: solutions architect and technical leader. Writings on architecture, artificial intelligence, management, entrepreneurship, and decisions.',
@@ -154,8 +187,12 @@ export const T = {
     writings: 'Writings',
     latest: 'Latest',
     allWritings: (n) => `See all ${n} writings`,
+    writingsPlaceholder: 'Search by title, subtitle, or summary…',
+    writingsCount: (n, total) => (n === total ? `${total} writings` : `${n} of ${total} writings`),
+    writingsEmpty: 'No writings found. Try other words.',
+    writingsClear: 'Clear search',
     writingsIntro:
-      'Writings on technology, software architecture, artificial intelligence, management, entrepreneurship, and other subjects I find worth exploring.',
+      'Writings on technology, software architecture, artificial intelligence, management, entrepreneurship, and other subjects I find worth exploring. ',
     alsoOn: 'Also published on',
     and: 'and',
     techToolsText: 'Simple technology tools that run entirely in your browser: nothing you enter or generate is sent anywhere.',
@@ -202,6 +239,18 @@ export const T = {
     bookmarksClear: 'Limpiar filtros',
     bookmarksNote: 'Las descripciones están en inglés. La búsqueda también acepta términos en portugués.',
     bookmarksSource: 'Colección mantenida en',
+    ideas: 'Ideas de Proyectos',
+    ideasIntro: 'Biblioteca abierta de ideas para juegos, negocios, servicios, iniciativas sin fines de lucro y propuestas legislativas.',
+    ideasHomeText: 'Busca en mi biblioteca abierta de ideas para juegos, servicios, iniciativas sociales y propuestas legislativas.',
+    ideasPlaceholder: 'Buscar por título o descripción…',
+    ideasAllCategories: 'Todas las categorías',
+    ideasCategories: { 'game-concepts': 'Conceptos de juegos', 'game-mechanics': 'Mecánicas de juego', legislative: 'Propuestas legislativas', 'non-profit': 'Sin fines de lucro', services: 'Servicios' },
+    ideasAllLevels: 'Todos los niveles',
+    ideasLevels: { beginner: 'Principiante', advanced: 'Avanzado' },
+    ideasCount: (n, total) => (n === total ? `${total} ideas` : `${n} de ${total} ideas`),
+    ideasEmpty: 'No se encontraron ideas. Prueba con otras palabras o limpia los filtros.',
+    ideasNote: 'Las ideas están en inglés. La búsqueda también acepta términos en portugués.',
+    ideasSource: 'Biblioteca mantenida en',
     title: 'Arquitecto de soluciones y líder técnico',
     metaDescription:
       'Carlos Zanoveli: arquitecto de soluciones y líder técnico. Escritos sobre arquitectura, inteligencia artificial, gestión, emprendimiento y decisiones.',
@@ -224,6 +273,10 @@ export const T = {
     writings: 'Escritos',
     latest: 'Más recientes',
     allWritings: (n) => `Ver los ${n} escritos`,
+    writingsPlaceholder: 'Buscar por título, subtítulo o resumen…',
+    writingsCount: (n, total) => (n === total ? `${total} escritos` : `${n} de ${total} escritos`),
+    writingsEmpty: 'No se encontraron escritos. Prueba con otras palabras.',
+    writingsClear: 'Limpiar búsqueda',
     writingsIntro:
       'Textos sobre tecnología, arquitectura de software, inteligencia artificial, gestión, emprendimiento y otros temas que considero dignos de explorar.',
     alsoOn: 'También publicados en',
@@ -272,6 +325,18 @@ export const T = {
     bookmarksClear: 'Azzera filtri',
     bookmarksNote: 'Le descrizioni sono in inglese. La ricerca accetta anche termini in portoghese.',
     bookmarksSource: 'Raccolta mantenuta su',
+    ideas: 'Idee di Progetto',
+    ideasIntro: 'Una biblioteca aperta di idee per giochi, aziende, servizi, iniziative non profit e proposte legislative.',
+    ideasHomeText: 'Cerca nella mia biblioteca aperta di idee per giochi, servizi, iniziative sociali e proposte legislative.',
+    ideasPlaceholder: 'Cerca per titolo o descrizione…',
+    ideasAllCategories: 'Tutte le categorie',
+    ideasCategories: { 'game-concepts': 'Concept di giochi', 'game-mechanics': 'Meccaniche di gioco', legislative: 'Proposte legislative', 'non-profit': 'Non profit', services: 'Servizi' },
+    ideasAllLevels: 'Tutti i livelli',
+    ideasLevels: { beginner: 'Principiante', advanced: 'Avanzato' },
+    ideasCount: (n, total) => (n === total ? `${total} idee` : `${n} di ${total} idee`),
+    ideasEmpty: 'Nessuna idea trovata. Prova con altre parole o azzera i filtri.',
+    ideasNote: 'Le idee sono in inglese. La ricerca accetta anche termini in portoghese.',
+    ideasSource: 'Biblioteca mantenuta su',
     title: 'Architetto di soluzioni e leader tecnico',
     metaDescription:
       "Carlos Zanoveli: architetto di soluzioni e leader tecnico. Scritti su architettura, intelligenza artificiale, management, imprenditorialità e decisioni.",
@@ -294,6 +359,10 @@ export const T = {
     writings: 'Scritti',
     latest: 'I più recenti',
     allWritings: (n) => `Vedi tutti i ${n} scritti`,
+    writingsPlaceholder: 'Cerca per titolo, sottotitolo o riassunto…',
+    writingsCount: (n, total) => (n === total ? `${total} scritti` : `${n} di ${total} scritti`),
+    writingsEmpty: 'Nessuno scritto trovato. Prova con altre parole.',
+    writingsClear: 'Azzera ricerca',
     writingsIntro:
       "Testi su tecnologia, architettura software, intelligenza artificiale, management, imprenditorialità e altri temi che ritengo valga la pena esplorare.",
     alsoOn: 'Pubblicati anche su',

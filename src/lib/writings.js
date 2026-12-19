@@ -9,6 +9,9 @@ import { LANGS, README_FILE } from '../i18n.js';
 
 const DIR = path.resolve(process.env.WRITINGS_DIR || '../writings');
 
+// Resumo: parágrafo no início do artigo com um destes rótulos ("**Resumo:** ..." ou "**Resumo**: ...").
+const SUMMARY = /^\*\*(?:Resumo|Resumen|Summary|Abstract|Riassunto|Riepilogo|Sintesi)\s*:?\*\*\s*:?\s*(.+)$/i;
+
 let cache;
 
 function parse(md) {
@@ -33,8 +36,11 @@ function parse(md) {
     i++;
   }
 
+  // Só para a busca; o resumo continua no corpo do artigo.
+  const summary = lines.slice(i, i + 10).map((l) => l.trim().match(SUMMARY)?.[1]).find(Boolean) || '';
+
   const body = lines.slice(i).join('\n');
-  return { title, subtitle, html: marked.parse(body) };
+  return { title, subtitle, summary: summary.replace(/[`*_]/g, ''), html: marked.parse(body) };
 }
 
 /** Lista de artigos, do mais novo para o mais antigo. */
@@ -54,7 +60,9 @@ export function getWritings() {
       const langs = {};
       for (const lang of LANGS) {
         const file = path.join(DIR, d.name, README_FILE[lang]);
-        if (fs.existsSync(file)) langs[lang] = parse(fs.readFileSync(file, 'utf8'));
+        if (!fs.existsSync(file)) continue;
+        langs[lang] = parse(fs.readFileSync(file, 'utf8'));
+        if (!langs[lang].summary) console.warn(`[writings] Resumo não encontrado: ${d.name}/${README_FILE[lang]}`);
       }
       const hasAi = fs.existsSync(path.join(DIR, d.name, 'README.ai.md'));
       return { folder: d.name, number: Number(num), slug, langs, hasAi };

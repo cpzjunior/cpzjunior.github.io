@@ -35,6 +35,12 @@ jobs:
         with:
           repository: cpzjunior/bookmarks
           path: .content/bookmarks
+ 
+      - name: Checkout das ideias (cpzjunior/project-ideas)
+        uses: actions/checkout@v4
+        with:
+          repository: cpzjunior/project-ideas
+          path: .content/project-ideas
 
       - uses: actions/setup-node@v4
         with:
@@ -47,6 +53,7 @@ jobs:
         env:
           WRITINGS_DIR: .content/writings
           BOOKMARKS_DIR: .content/bookmarks
+          IDEAS_DIR: .content/project-ideas
           WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
 
       - uses: actions/upload-pages-artifact@v3

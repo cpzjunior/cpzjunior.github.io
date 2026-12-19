@@ -1,14 +1,16 @@
 ---
 import Footer from './Footer.astro';
-import { T, LINKS, README_FILE, writingsUrl, articleUrl, bookmarksUrl, techToolsUrl } from '../i18n.js';
+import { T, LINKS, README_FILE, writingsUrl, articleUrl, bookmarksUrl, ideasUrl, techToolsUrl } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
 import { getBookmarks } from '../lib/bookmarks.js';
+import { getIdeas } from '../lib/ideas.js';
 
 const { lang } = Astro.props;
 const t = T[lang];
 const writings = getWritings().filter((w) => w.langs[lang]);
 const latest = writings.slice(0, 6);
 const bookmarks = getBookmarks(lang);
+const ideas = getIdeas(lang);
 // Links e projetos sempre em ordem alfabética.
 const social = [
   ['Email', LINKS.email],
@@ -36,7 +38,7 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
 </header>
 
 <main>
-  <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Projects, Tech Tools, Writings. -->
+  <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Project Ideas, Projects, Tech Tools, Writings. -->
   <section>
     <h2>{t.about}</h2>
     {t.aboutText.map((p) => <p>{p}</p>)}
@@ -52,7 +54,7 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
     <section>
       <h2>{t.bookmarks}</h2>
       <p>{t.bookmarksHomeText}</p>
-      <form class="bm-search" role="search" action={bookmarksUrl(lang)} method="get">
+      <form class="home-search" role="search" action={bookmarksUrl(lang)} method="get">
         <input type="search" name="q" placeholder={t.bookmarksPlaceholder} aria-label={t.bookmarksSearch} />
         <button type="submit">{t.bookmarksSearch}</button>
       </form>
@@ -81,6 +83,18 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
     </div>
   </section>
 
+  {ideas && (
+    <section>
+      <h2>{t.ideas}</h2>
+      <p>{t.ideasHomeText}</p>
+      <form class="home-search" role="search" action={ideasUrl(lang)} method="get">
+        <input type="search" name="q" placeholder={t.ideasPlaceholder} aria-label={`${t.bookmarksSearch}: ${t.ideas}`} />
+        <button type="submit">{t.bookmarksSearch}</button>
+      </form>
+      <p><a href={ideasUrl(lang)}>{t.ideasCount(ideas.total, ideas.total)} →</a></p>
+    </section>
+  )}
+
   <section>
     <h2>{t.projects}</h2>
     <ul class="entries">
@@ -102,6 +116,10 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
   {latest.length > 0 && (
     <section>
       <h2>{t.writings}</h2>
+      <form class="home-search" role="search" action={writingsUrl(lang)} method="get">
+        <input type="search" name="q" placeholder={t.writingsPlaceholder} aria-label={`${t.bookmarksSearch}: ${t.writings}`} />
+        <button type="submit">{t.bookmarksSearch}</button>
+      </form>
       <ul class="entries">
         {latest.map((w) => (
           <li>
@@ -147,9 +165,9 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
     .handbook { flex-direction: column; align-items: center; }
   }
 
-  .bm-search { display: flex; gap: 0.5rem; margin: 0 0 1rem; }
-  .bm-search input,
-  .bm-search button {
+  .home-search { display: flex; gap: 0.5rem; margin: 0 0 1rem; }
+  .home-search input,
+  .home-search button {
     font: inherit;
     font-size: 0.95rem;
     color: var(--fg);
@@ -158,10 +176,10 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
     border-radius: 6px;
     padding: 0.5rem 0.75rem;
   }
-  .bm-search input { flex: 1; min-width: 0; }
-  .bm-search input:focus { outline: 2px solid #7aa7ff66; outline-offset: 1px; border-color: var(--accent); }
-  .bm-search button { cursor: pointer; color: var(--accent); }
-  .bm-search button:hover { border-color: var(--accent); }
+  .home-search input { flex: 1; min-width: 0; }
+  .home-search input:focus { outline: 2px solid #7aa7ff66; outline-offset: 1px; border-color: var(--accent); }
+  .home-search button { cursor: pointer; color: var(--accent); }
+  .home-search button:hover { border-color: var(--accent); }
 
   .entries { list-style: none; padding: 0; margin: 0 0 1rem; }
   .entries li { margin-bottom: 1rem; }

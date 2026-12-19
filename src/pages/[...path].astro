@@ -1,13 +1,15 @@
 ---
-// Uma única rota gera todas as páginas: home, índice de escritos e artigos, nos 4 idiomas.
+// Uma única rota gera todas as páginas: home, índice de escritos, artigos, favoritos e ideias, nos 4 idiomas.
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import WritingsList from '../components/WritingsList.astro';
 import Article from '../components/Article.astro';
 import Bookmarks from '../components/Bookmarks.astro';
-import { LANGS, T, homeUrl, writingsUrl, articleUrl, bookmarksUrl, bookmarksSection, routeParts } from '../i18n.js';
+import Ideas from '../components/Ideas.astro';
+import { LANGS, T, homeUrl, writingsUrl, articleUrl, bookmarksUrl, bookmarksSection, ideasUrl, ideasSection, routeParts } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
 import { getBookmarks } from '../lib/bookmarks.js';
+import { getIdeas } from '../lib/ideas.js';
 
 export function getStaticPaths() {
   const writings = getWritings();
@@ -32,6 +34,13 @@ export function getStaticPaths() {
       paths.push({
         params: { path: join(prefix, bookmarksSection(lang)) },
         props: { view: 'bookmarks', lang, alternates: all(bookmarksUrl) },
+      });
+    }
+
+    if (getIdeas(lang)) {
+      paths.push({
+        params: { path: join(prefix, ideasSection(lang)) },
+        props: { view: 'ideas', lang, alternates: all(ideasUrl) },
       });
     }
 
@@ -63,6 +72,9 @@ if (view === 'home') {
 } else if (view === 'bookmarks') {
   title = `${t.bookmarks} | ${name}`;
   description = t.bookmarksIntro;
+} else if (view === 'ideas') {
+  title = `${t.ideas} | ${name}`;
+  description = t.ideasIntro;
 } else {
   const a = writing.langs[lang];
   title = `${a.title} | ${name}`;
@@ -76,4 +88,5 @@ if (view === 'home') {
   {view === 'list' && <WritingsList lang={lang} />}
   {view === 'article' && <Article lang={lang} writing={writing} />}
   {view === 'bookmarks' && <Bookmarks lang={lang} />}
+  {view === 'ideas' && <Ideas lang={lang} />}
 </Base>

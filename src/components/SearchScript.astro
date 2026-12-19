@@ -1,0 +1,149 @@
+---
+// Busca no navegador, compartilhada pelas páginas de favoritos, ideias e escritos.
+//
+// Estrutura esperada na página:
+//   <main class="search-page">  ativa os estilos compartilhados
+//   #search-form     formulário com #search-q e, se houver filtros, <select name="...">
+//   #search-count    contador; #search-clear, botão de limpar; #search-empty, aviso de lista vazia
+//   #search-results  itens <li>, opcionalmente dentro de .group com <h2>
+// Cada filtro compara o valor do select com o atributo data-<name> do item ou do grupo.
+// O atributo data-alt do item traz texto extra, que entra na busca sem aparecer na tela.
+
+const {
+  total,
+  count, // (n, total) => texto do contador
+  searchUrl = false, // inclui a URL do item na busca
+} = Astro.props;
+---
+
+<script is:inline define:vars={{ partialTpl: count('{n}', '{total}'), fullText: count(total, total), total, searchUrl }}>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const form = $('search-form'), q = $('search-q');
+    const count = $('search-count'), empty = $('search-empty'), clear = $('search-clear');
+    const filters = [...form.querySelectorAll('select')];
+    const groups = [...document.querySelectorAll('#search-results .group')];
+    const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    // Índice de busca pré-normalizado.
+    const rows = [...document.querySelectorAll('#search-results li')].map((li) => {
+      const g = li.closest('.group');
+      return {
+        li, g,
+        f: Object.fromEntries(filters.map((el) => [el.name, li.closest(`[data-${el.name}]`)?.dataset[el.name]])),
+        s: norm([
+          li.textContent,
+          searchUrl ? li.querySelector('a').href : '',
+          g ? g.querySelector('h2').textContent : '',
+          li.dataset.alt || '',
+        ].join(' ')),
+      };
+    });
+
+    const fmtCount = (n) => (n === total ? fullText : partialTpl.replace('{n}', n).replace('{total}', total));
+
+    function apply(push) {
+      const terms = norm(q.value).split(/\s+/).filter(Boolean);
+      const active = filters.filter((el) => el.value);
+      let n = 0;
+      const visibleGroups = new Set();
+      for (const r of rows) {
+        const ok = active.every((el) => r.f[el.name] === el.value) && terms.every((t) => r.s.includes(t));
+        r.li.hidden = !ok;
+        if (ok) { n++; visibleGroups.add(r.g); }
+      }
+      for (const g of groups) g.hidden = !visibleGroups.has(g);
+      count.textContent = fmtCount(n);
+      empty.hidden = n > 0;
+      clear.hidden = !(terms.length || active.length);
+
+      if (push) {
+        const p = new URLSearchParams();
+        if (q.value.trim()) p.set('q', q.value.trim());
+        for (const el of active) p.set(el.name, el.value);
+        const qs = p.toString();
+        history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
+      }
+    }
+
+    // Estado inicial a partir da URL (?q=...&<filtro>=...).
+    const params = new URLSearchParams(location.search);
+    q.value = params.get('q') || '';
+    for (const el of filters) {
+      const v = params.get(el.name);
+      if (v && [...el.options].some((o) => o.value === v)) el.value = v;
+    }
+
+    let timer;
+    q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply(true), 80); });
+    for (const el of filters) el.addEventListener('change', () => apply(true));
+    form.addEventListener('submit', (e) => { e.preventDefault(); apply(true); });
+    clear.addEventListener('click', () => {
+      q.value = '';
+      for (const el of filters) el.value = '';
+      apply(true); q.focus();
+    });
+
+    // "/" foca a busca; Esc limpa o texto.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== q && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+        e.preventDefault(); q.focus();
+      }
+    });
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; apply(true); } });
+
+    apply(false);
+    if (!q.value && matchMedia('(min-width: 720px)').matches) q.focus();
+  })();
+</script>
+
+<style is:global>
+  /* Tudo fica sob .search-page para não afetar as outras páginas. */
+  .search-page .intro { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+
+  .search-page .search { margin: 2rem 0 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .search-page .search input,
+  .search-page .search select {
+    font: inherit;
+    color: var(--fg);
+    background: #1c1c20;
+    border: 1px solid var(--faint);
+    border-radius: 6px;
+  }
+  .search-page .search input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font-size: 1.05rem;
+  }
+  .search-page .search input:focus,
+  .search-page .search select:focus { outline: 2px solid #7aa7ff66; outline-offset: 1px; border-color: var(--accent); }
+  .search-page .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .search-page .filters select {
+    flex: 1 1 10rem;
+    min-width: 0;
+    width: 100%;
+    text-overflow: ellipsis;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .search-page .status { font-size: 0.85rem; display: flex; gap: 0.75rem; align-items: baseline; margin-bottom: 1.5rem; }
+  .search-page .status button {
+    font: inherit;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .search-page .status button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .search-page .group h2 { font-size: 1.15rem; margin: 2.25rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--faint); }
+  .search-page .group .entries { list-style: none; padding: 0; margin: 0; }
+  .search-page .group .entries li { margin-bottom: 1rem; }
+  .search-page .group .entries li > a { font-weight: 550; overflow-wrap: anywhere; }
+  .search-page .desc { display: block; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+  .search-page .desc code { font-size: 0.88em; background: #ffffff10; padding: 0.05em 0.3em; border-radius: 4px; }
+  .search-page .meta { display: block; font-size: 0.75rem; color: var(--muted); opacity: 0.7; margin-top: 0.15rem; }
+  .search-page [hidden] { display: none !important; }
+</style>

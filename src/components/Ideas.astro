@@ -1,0 +1,75 @@
+---
+import Footer from './Footer.astro';
+import SearchScript from './SearchScript.astro';
+import { T, LINKS, homeUrl } from '../i18n.js';
+import { getIdeas } from '../lib/ideas.js';
+
+const { lang } = Astro.props;
+const t = T[lang];
+const data = getIdeas(lang);
+---
+
+<p class="back"><a href={homeUrl(lang)}>← Carlos Zanoveli</a></p>
+
+<main class="search-page">
+  <h1>{t.ideas}</h1>
+  <p class="muted intro">
+    {`${t.ideasIntro} ${t.ideasSource} `}<a href={LINKS.ideasRepo}>GitHub</a>.
+    {t.ideasNote && <><br />{t.ideasNote}</>}
+  </p>
+
+  <form class="search" role="search" id="search-form" action="" method="get">
+    <input
+      type="search"
+      name="q"
+      id="search-q"
+      placeholder={t.ideasPlaceholder}
+      aria-label={t.bookmarksSearch}
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <div class="filters">
+      <select name="category" aria-label={t.ideasAllCategories}>
+        <option value="">{t.ideasAllCategories}</option>
+        {data.groups.map((g) => <option value={g.key}>{g.title}</option>)}
+      </select>
+      <select name="level" aria-label={t.ideasAllLevels}>
+        <option value="">{t.ideasAllLevels}</option>
+        {data.levels.map((l) => <option value={l.key}>{l.title}</option>)}
+      </select>
+    </div>
+  </form>
+
+  <p class="status muted" aria-live="polite">
+    <span id="search-count">{t.ideasCount(data.total, data.total)}</span>
+    <button type="button" id="search-clear" hidden>{t.bookmarksClear}</button>
+  </p>
+
+  <div id="search-results">
+    {data.groups.map((g) => (
+      <section class="group" data-category={g.key}>
+        <h2>{g.title}</h2>
+        <ul class="entries">
+          {g.items.map((it) => (
+            <li data-level={it.level || undefined} data-alt={it.alt}>
+              <a href={it.url} rel="noopener" target="_blank">{it.name}</a>
+              <span class="desc" set:html={it.descHtml} />
+              {it.level && <span class="meta">{it.levelTitle}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <p id="search-empty" class="muted" hidden>{t.ideasEmpty}</p>
+</main>
+
+<Footer lang={lang} />
+
+<SearchScript total={data.total} count={t.ideasCount} />
+
+<style>
+  .back { font-size: 0.9rem; margin: 0 0 2rem; }
+  h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+</style>

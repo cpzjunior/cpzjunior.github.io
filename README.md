@@ -5,7 +5,7 @@
 
 Source code of my personal website: [cpzjunior.github.io](https://cpzjunior.github.io).
 
-The site brings together a short introduction, the Decision Architecture Handbook, my writings, a searchable page of my bookmarks, and my open projects, in English, Spanish, Italian, and Brazilian Portuguese. My full career history lives on [LinkedIn](https://www.linkedin.com/in/cpzjunior), so it is not repeated here.
+The site brings together a short introduction, the Decision Architecture Handbook, searchable pages of my writings, bookmarks, and project ideas, and my open projects, in English, Spanish, Italian, and Brazilian Portuguese. My full career history lives on [LinkedIn](https://www.linkedin.com/in/cpzjunior), so it is not repeated here.
 
 It is built with [Astro](https://astro.build) as a static site and published to GitHub Pages by GitHub Actions.
 
@@ -16,9 +16,10 @@ It is built with [Astro](https://astro.build) as a static site and published to 
 | `src/i18n.js` | Languages, routes, and every text on the site: about, handbook, projects, and interface labels. |
 | `src/lib/writings.js` | Reads the articles from the [writings](https://github.com/cpzjunior/writings) repository at build time. |
 | `src/lib/bookmarks.js` | Reads the links from the [bookmarks](https://github.com/cpzjunior/bookmarks) repository at build time. |
-| `src/pages/[...path].astro` | Single route that generates the home page, the writings index, each article, and the bookmarks page in every language. |
+| `src/lib/ideas.js` | Reads the ideas from the [project-ideas](https://github.com/cpzjunior/project-ideas) repository at build time. |
+| `src/pages/[...path].astro` | Single route that generates the home page, the writings index, each article, and the bookmarks and ideas pages in every language. |
 | `src/pages/llms.txt.js` | Generates `/llms.txt`, a summary of the site for AI systems. |
-| `src/components/` | Home page, writings index, article, bookmarks search, and footer. |
+| `src/components/` | Home page, article, footer, and the writings, bookmarks, and ideas pages. `SearchScript.astro` holds the search shared by the three. |
 | `src/layouts/Base.astro` | Base HTML, metadata, language bar, and global styles. |
 | `public/` | Profile photo, handbook covers, and favicon. |
 | `.github/workflows/deploy.yml` | Build and deployment to GitHub Pages. |
@@ -44,6 +45,7 @@ Articles are not stored in this repository. At build time, the site reads [cpzju
 - Each `README.<lang>.md` becomes the article's page in that language (`README.md` is the English version).
 - The title comes from the first `#` heading, and the subtitle from the italic line right below it. The language bar at the top of the file is removed.
 - When the folder has a `README.ai.md`, the article links to it and it is listed in `/llms.txt`.
+- The index at `/writings/` is searchable by title, subtitle, and summary (the paragraph labeled **Summary** at the start of the article). It also matches the Portuguese and English titles.
 
 ### Publishing a new article
 
@@ -60,13 +62,25 @@ The bookmarks are not stored in this repository either. At build time, the site 
 
 To publish new bookmarks, push them to the bookmarks repository and run **Actions → Deploy → Run workflow** here.
 
+## Project ideas
+
+The ideas are not stored in this repository either. At build time, the site reads [cpzjunior/project-ideas](https://github.com/cpzjunior/project-ideas) and generates a search page at `/ideas/` (`/es/ideas/`, `/it/idee/`, `/pt-br/ideias/`):
+
+- Each idea's `README.md` (English) and `README.pt-BR.md` (Portuguese) are read; Spanish and Italian use the English text.
+- The title comes from the `#` heading, and the description from the first paragraph after the first `##` heading.
+- Ideas are grouped by category (top-level folder). Subfolders such as `beginner` and `advanced` become levels.
+- The search matches both languages. Filters by category and level are kept in the URL (`?q=magic&category=game-concepts&level=beginner`).
+- Category and level names are translated in `src/i18n.js`. Without a translation, the folder name is shown.
+
+To publish new ideas, push them to the project-ideas repository and run **Actions → Deploy → Run workflow** here.
+
 ## AI-readable content
 
 `/llms.txt` follows the same approach as my other repositories: it describes the site and links each article to its `README.ai.md`, a compressed English representation that reduces the amount of text AI systems need to process.
 
 ## Running locally
 
-Clone the writings and bookmarks repositories next to this one (`../writings`, `../bookmarks`) and run:
+Clone the writings, bookmarks, and project-ideas repositories next to this one (`../writings`, `../bookmarks`, `../project-ideas`) and run:
 
 ```bash
 npm install
@@ -74,13 +88,13 @@ npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 ```
 
-To read the articles or bookmarks from another folder, set `WRITINGS_DIR` or `BOOKMARKS_DIR`:
+To read the content from another folder, set `WRITINGS_DIR`, `BOOKMARKS_DIR`, or `IDEAS_DIR`:
 
 ```bash
-WRITINGS_DIR=/path/to/writings BOOKMARKS_DIR=/path/to/bookmarks npm run build
+WRITINGS_DIR=/path/to/writings BOOKMARKS_DIR=/path/to/bookmarks IDEAS_DIR=/path/to/project-ideas npm run build
 ```
 
-Without the bookmarks folder, the site is built without the bookmarks page.
+Without the bookmarks or project-ideas folder, the site is built without the corresponding page.
 
 ## Deployment
 
