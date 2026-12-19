@@ -32,12 +32,11 @@ export function GET({ site }) {
     '',
     '## Books',
     '',
-    ...getBooks('en').flatMap((item) => [
-      `### ${item.title}`,
+    ...getBooks('en').flatMap((group) => [
+      `### ${group.title}`,
       '',
-      ...(item.books
-        ? [item.text, '', ...item.books.map((b) => `- [${b.title}](${b.readme}) ([AI version](${b.ai})): ${b.subtitle}`)]
-        : [`- [Repository](${item.repo}): ${item.subtitle}`, `- [AI version](${item.ai})`]),
+      ...(group.text ? [group.text, ''] : []),
+      ...group.books.map((b) => `- [${b.title}](${b.readme}) ([AI version](${b.ai}))${b.upcoming ? ' (in progress)' : ''}: ${b.subtitle}`),
       '',
     ]),
     '## Project ideas',

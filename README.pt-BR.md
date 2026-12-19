@@ -40,12 +40,14 @@ Os artigos são escritos originalmente em português no repositório writings. O
 
 ## Livros
 
-Os livros ficam listados em `src/lib/books.js`, na ordem de exibição. Um livro avulso tem título, subtítulo e texto; uma série tem título, texto e a própria lista de livros. Os arquivos PDF e EPUB ficam no repositório de cada livro.
+Os livros ficam listados em `src/lib/books.js`, na ordem de exibição. Eles são agrupados por série, e todo livro usa o mesmo cartão. Livros avulsos ficam em um grupo próprio, cujo texto é opcional. Os arquivos PDF e EPUB ficam no repositório de cada livro.
 
 ### Adicionar um livro
 
 1. Adicione as capas em `public/books/<slug>/<idioma>.jpg` (`en`, `es`, `it` e `pt-BR`), com 360 px de largura.
-2. Adicione o livro a `BOOKS`, em `src/lib/books.js`, ou à lista `books` de uma série.
+2. Adicione o livro à lista `books` do grupo dele, em `src/lib/books.js`, ou crie um grupo novo em `BOOKS`.
+
+Um livro ainda sem edição recebe `upcoming: true` no lugar do `slug`: ele aparece como em preparação, só com o link do GitHub. Quando for publicado, adicione as capas e troque `upcoming` pelo `slug`.
 
 ## Escritos
 

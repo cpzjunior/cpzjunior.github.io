@@ -40,12 +40,14 @@ The articles are originally written in Brazilian Portuguese in the writings repo
 
 ## Books
 
-The books are listed in `src/lib/books.js`, in display order. A standalone book has a title, subtitle, and text; a series has a title, a text, and its own list of books. The PDF and EPUB files stay in each book's repository.
+The books are listed in `src/lib/books.js`, in display order. They are grouped by series, and every book uses the same card. Standalone books go in a group of their own, whose text is optional. The PDF and EPUB files stay in each book's repository.
 
 ### Adding a book
 
 1. Add the covers to `public/books/<slug>/<lang>.jpg` (`en`, `es`, `it`, and `pt-BR`), 360 px wide.
-2. Add the book to `BOOKS` in `src/lib/books.js`, or to the `books` list of a series.
+2. Add the book to the `books` list of its group in `src/lib/books.js`, or create a new group in `BOOKS`.
+
+A book without an edition yet takes `upcoming: true` instead of `slug`: it is shown as in progress, with only the GitHub link. When it is published, add the covers and replace `upcoming` with the `slug`.
 
 ## Writings
 
