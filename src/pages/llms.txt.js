@@ -1,6 +1,7 @@
 // /llms.txt: resumo do site para sistemas de IA, apontando para as versões README.ai.md.
 import { LINKS, T, articleUrl, bookmarksUrl, ideasUrl } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
+import { getBooks } from '../lib/books.js';
 
 export function GET({ site }) {
   const t = T.en;
@@ -31,11 +32,14 @@ export function GET({ site }) {
     '',
     '## Books',
     '',
-    '### Decision Architecture Handbook',
-    '',
-    `- [Repository](${LINKS.handbookRepo}): ${t.handbookSubtitle}`,
-    `- [AI version](https://raw.githubusercontent.com/cpzjunior/decision-architecture-handbook/main/README.ai.md)`,
-    '',
+    ...getBooks('en').flatMap((item) => [
+      `### ${item.title}`,
+      '',
+      ...(item.books
+        ? [item.text, '', ...item.books.map((b) => `- [${b.title}](${b.readme}) ([AI version](${b.ai})): ${b.subtitle}`)]
+        : [`- [Repository](${item.repo}): ${item.subtitle}`, `- [AI version](${item.ai})`]),
+      '',
+    ]),
     '## Project ideas',
     '',
     `- [Searchable project ideas](${abs(ideasUrl('en'))}): ${t.ideasIntro}`,

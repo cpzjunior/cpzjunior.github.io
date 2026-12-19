@@ -5,7 +5,7 @@
 
 Source code of my personal website: [cpzjunior.github.io](https://cpzjunior.github.io).
 
-The site brings together a short introduction, the Decision Architecture Handbook, searchable pages of my writings, bookmarks, and project ideas, and my open projects, in English, Spanish, Italian, and Brazilian Portuguese. My full career history lives on [LinkedIn](https://www.linkedin.com/in/cpzjunior), so it is not repeated here.
+The site brings together a short introduction, my books, searchable pages of my writings, bookmarks, and project ideas, and my open projects, in English, Spanish, Italian, and Brazilian Portuguese. My full career history lives on [LinkedIn](https://www.linkedin.com/in/cpzjunior), so it is not repeated here.
 
 It is built with [Astro](https://astro.build) as a static site and published to GitHub Pages by GitHub Actions.
 
@@ -13,15 +13,16 @@ It is built with [Astro](https://astro.build) as a static site and published to 
 
 | Path | Description |
 |---|---|
-| `src/i18n.js` | Languages, routes, and every text on the site: about, handbook, projects, and interface labels. |
+| `src/i18n.js` | Languages, routes, and every text on the site: about, projects, and interface labels. |
 | `src/lib/writings.js` | Reads the articles from the [writings](https://github.com/cpzjunior/writings) repository at build time. |
 | `src/lib/bookmarks.js` | Reads the links from the [bookmarks](https://github.com/cpzjunior/bookmarks) repository at build time. |
 | `src/lib/ideas.js` | Reads the ideas from the [project-ideas](https://github.com/cpzjunior/project-ideas) repository at build time. |
+| `src/lib/books.js` | List of books and series shown on the home page, with their texts and links. |
 | `src/pages/[...path].astro` | Single route that generates the home page, the writings index, each article, and the bookmarks and ideas pages in every language. |
 | `src/pages/llms.txt.js` | Generates `/llms.txt`, a summary of the site for AI systems. |
 | `src/components/` | Home page, article, footer, and the writings, bookmarks, and ideas pages. `SearchScript.astro` holds the search shared by the three. |
 | `src/layouts/Base.astro` | Base HTML, metadata, language bar, and global styles. |
-| `public/` | Profile photo, handbook covers, and favicon. |
+| `public/` | Profile photo, book covers, and favicon. |
 | `.github/workflows/deploy.yml` | Build and deployment to GitHub Pages. |
 
 ## Languages
@@ -36,6 +37,15 @@ It is built with [Astro](https://astro.build) as a static site and published to 
 The language bar at the top of each page links to the same page in the other languages, including articles.
 
 The articles are originally written in Brazilian Portuguese in the writings repository. The site shows each one in every language that has a translation.
+
+## Books
+
+The books are listed in `src/lib/books.js`, in display order. A standalone book has a title, subtitle, and text; a series has a title, a text, and its own list of books. The PDF and EPUB files stay in each book's repository.
+
+### Adding a book
+
+1. Add the covers to `public/books/<slug>/<lang>.jpg` (`en`, `es`, `it`, and `pt-BR`), 360 px wide.
+2. Add the book to `BOOKS` in `src/lib/books.js`, or to the `books` list of a series.
 
 ## Writings
 
@@ -108,4 +118,4 @@ Suggestions and fixes are welcome, especially reviews of the translations. Open 
 
 The source code of this repository is licensed under the [MIT License](LICENSE).
 
-The articles and the Decision Architecture Handbook are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as stated in their own repositories.
+The articles and the books are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as stated in their own repositories.

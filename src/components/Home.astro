@@ -1,9 +1,10 @@
 ---
 import Footer from './Footer.astro';
-import { T, LINKS, README_FILE, writingsUrl, articleUrl, bookmarksUrl, ideasUrl, techNewsUrl, techToolsUrl } from '../i18n.js';
+import { T, LINKS, writingsUrl, articleUrl, bookmarksUrl, ideasUrl, techNewsUrl, techToolsUrl } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
 import { getBookmarks } from '../lib/bookmarks.js';
 import { getIdeas } from '../lib/ideas.js';
+import { getBooks } from '../lib/books.js';
 
 const { lang } = Astro.props;
 const t = T[lang];
@@ -20,7 +21,7 @@ const social = [
   ['Substack', LINKS.substack],
 ].sort((a, b) => a[0].localeCompare(b[0]));
 const projects = [...t.projectList].sort((a, b) => a[1].localeCompare(b[1]));
-const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architecture-handbook-${lang}`;
+const books = getBooks(lang);
 ---
 
 <header class="hero">
@@ -64,23 +65,50 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
 
   <section>
     <h2>{t.books}</h2>
-    <div class="handbook">
-      <a href={`${LINKS.handbookRepo}/blob/main/${README_FILE[lang]}`} class="cover">
-        <img src={`/handbook/${lang}.jpg`} alt={t.handbookTitle} width="120" height="192" loading="lazy" />
-      </a>
-      <div>
-        <h3>{t.handbookTitle}</h3>
-        <p class="subtitle">{t.handbookSubtitle}</p>
-        <p>{t.handbookText}</p>
-        <p class="actions">
-          <a href={`${LINKS.handbookRepo}/blob/main/${README_FILE[lang]}`}>{t.readOnGithub}</a>
-          <span>·</span>
-          <a href={`${handbookBase}.pdf`}>PDF</a>
-          <span>·</span>
-          <a href={`${handbookBase}.epub`}>EPUB</a>
-        </p>
-      </div>
-    </div>
+    {books.map((item) =>
+      item.books ? (
+        <div class="series">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          <ul>
+            {item.books.map((b) => (
+              <li>
+                <a href={b.readme} class="cover">
+                  <img src={b.cover} alt={b.title} width="360" height="574" loading="lazy" />
+                </a>
+                <h4>{b.title}</h4>
+                <p class="subtitle">{b.subtitle}</p>
+                <p class="actions">
+                  <a href={b.readme}>GitHub</a>
+                  <span>·</span>
+                  <a href={b.pdf}>PDF</a>
+                  <span>·</span>
+                  <a href={b.epub}>EPUB</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div class="book">
+          <a href={item.readme} class="cover">
+            <img src={item.cover} alt={item.title} width="360" height="574" loading="lazy" />
+          </a>
+          <div>
+            <h3>{item.title}</h3>
+            <p class="subtitle">{item.subtitle}</p>
+            <p>{item.text}</p>
+            <p class="actions">
+              <a href={item.readme}>{t.readOnGithub}</a>
+              <span>·</span>
+              <a href={item.pdf}>PDF</a>
+              <span>·</span>
+              <a href={item.epub}>EPUB</a>
+            </p>
+          </div>
+        </div>
+      )
+    )}
   </section>
 
   {ideas && (
@@ -156,19 +184,37 @@ const handbookBase = `${LINKS.handbookRepo}/raw/main/output/decision-architectur
   .links { font-size: 0.95rem; }
   .links span { color: var(--muted); margin: 0 0.35rem; }
 
-  .handbook { display: flex; gap: 1.25rem; align-items: flex-start; }
   .cover img {
     display: block;
-    width: 120px;
+    width: 100%;
     height: auto;
     border-radius: 4px;
     box-shadow: 0 4px 18px #0008;
   }
-  .handbook h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
-  .handbook .subtitle { font-style: italic; color: var(--muted); }
+  .subtitle { font-style: italic; color: var(--muted); }
   .actions span { color: var(--muted); margin: 0 0.35rem; }
+
+  .book { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .book .cover { flex-shrink: 0; width: 120px; }
+  .book h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+
+  .series { margin-top: 1.5rem; }
+  .series h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+  .series ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .series h4 { margin: 0.75rem 0 0.15rem; font-size: 0.95rem; line-height: 1.3; }
+  .series li p { margin: 0 0 0.35rem; font-size: 0.88rem; line-height: 1.4; text-align: left; hyphens: manual; }
+  @media (max-width: 640px) {
+    .series ul { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 520px) {
-    .handbook { flex-direction: column; align-items: center; }
+    .book { flex-direction: column; align-items: center; }
   }
 
   .home-search { display: flex; gap: 0.5rem; margin: 0 0 1rem; }

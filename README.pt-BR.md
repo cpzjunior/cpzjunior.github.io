@@ -5,7 +5,7 @@
 
 Código-fonte do meu site pessoal: [cpzjunior.github.io](https://cpzjunior.github.io).
 
-O site reúne uma breve apresentação, o Guia de Arquitetura de Decisão, páginas de busca nos meus escritos, favoritos e ideias de projetos, e meus projetos abertos, em inglês, espanhol, italiano e português. Minha trajetória profissional completa está no [LinkedIn](https://www.linkedin.com/in/cpzjunior), por isso não é repetida aqui.
+O site reúne uma breve apresentação, meus livros, páginas de busca nos meus escritos, favoritos e ideias de projetos, e meus projetos abertos, em inglês, espanhol, italiano e português. Minha trajetória profissional completa está no [LinkedIn](https://www.linkedin.com/in/cpzjunior), por isso não é repetida aqui.
 
 É construído com [Astro](https://astro.build) como site estático e publicado no GitHub Pages pelo GitHub Actions.
 
@@ -13,15 +13,16 @@ O site reúne uma breve apresentação, o Guia de Arquitetura de Decisão, pági
 
 | Caminho | Descrição |
 |---|---|
-| `src/i18n.js` | Idiomas, rotas e todos os textos do site: apresentação, guia, projetos e rótulos da interface. |
+| `src/i18n.js` | Idiomas, rotas e todos os textos do site: apresentação, projetos e rótulos da interface. |
 | `src/lib/writings.js` | Lê os artigos do repositório [writings](https://github.com/cpzjunior/writings) durante o build. |
 | `src/lib/bookmarks.js` | Lê os links do repositório [bookmarks](https://github.com/cpzjunior/bookmarks) durante o build. |
 | `src/lib/ideas.js` | Lê as ideias do repositório [project-ideas](https://github.com/cpzjunior/project-ideas) durante o build. |
+| `src/lib/books.js` | Lista de livros e séries da página inicial, com textos e links. |
 | `src/pages/[...path].astro` | Rota única que gera a página inicial, o índice de escritos, cada artigo e as páginas de favoritos e de ideias em todos os idiomas. |
 | `src/pages/llms.txt.js` | Gera o `/llms.txt`, um resumo do site para sistemas de IA. |
 | `src/components/` | Página inicial, artigo, rodapé e as páginas de escritos, favoritos e ideias. O `SearchScript.astro` contém a busca compartilhada pelas três. |
 | `src/layouts/Base.astro` | HTML base, metadados, barra de idiomas e estilos globais. |
-| `public/` | Foto de perfil, capas do guia e favicon. |
+| `public/` | Foto de perfil, capas dos livros e favicon. |
 | `.github/workflows/deploy.yml` | Build e publicação no GitHub Pages. |
 
 ## Idiomas
@@ -36,6 +37,15 @@ O site reúne uma breve apresentação, o Guia de Arquitetura de Decisão, pági
 A barra de idiomas no topo de cada página leva à mesma página nos outros idiomas, inclusive nos artigos.
 
 Os artigos são escritos originalmente em português no repositório writings. O site exibe cada um em todos os idiomas que têm tradução.
+
+## Livros
+
+Os livros ficam listados em `src/lib/books.js`, na ordem de exibição. Um livro avulso tem título, subtítulo e texto; uma série tem título, texto e a própria lista de livros. Os arquivos PDF e EPUB ficam no repositório de cada livro.
+
+### Adicionar um livro
+
+1. Adicione as capas em `public/books/<slug>/<idioma>.jpg` (`en`, `es`, `it` e `pt-BR`), com 360 px de largura.
+2. Adicione o livro a `BOOKS`, em `src/lib/books.js`, ou à lista `books` de uma série.
 
 ## Escritos
 
@@ -108,4 +118,4 @@ Sugestões e correções são bem-vindas, especialmente revisões das traduçõe
 
 O código-fonte deste repositório está licenciado sob a [licença MIT](LICENSE).
 
-Os artigos e o Guia de Arquitetura de Decisão estão licenciados sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), conforme indicado em seus próprios repositórios.
+Os artigos e os livros estão licenciados sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), conforme indicado em seus próprios repositórios.
