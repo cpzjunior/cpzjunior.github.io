@@ -114,7 +114,11 @@ const games = getGames(lang);
             </a>
             <h4>{g.title}</h4>
             <p>{g.summary}</p>
-            <p class="actions"><a href={g.repo}>GitHub</a></p>
+            <p class="actions">
+              <a href={g.repo}>GitHub</a>
+              <span>·</span>
+              <a href={g.release}>Last release</a>
+            </p>
           </li>
         ))}
       </ul>

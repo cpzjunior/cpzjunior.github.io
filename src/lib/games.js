@@ -43,5 +43,7 @@ export function getGames(lang) {
     summary: g.summary[lang],
     image: `/games/${g.slug}.jpg`,
     repo: `${LINKS.github}/${g.slug}`,
+    // O GitHub redireciona para a release mais recente (ignora pre-releases e rascunhos).
+    release: `${LINKS.github}/${g.slug}/releases/latest`,
   })).sort((a, b) => a.title.localeCompare(b.title));
 }

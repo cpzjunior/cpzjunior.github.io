@@ -42,7 +42,7 @@ export function GET({ site }) {
     ]),
     '## Games',
     '',
-    ...getGames('en').map((g) => `- [${g.title}](${g.repo}): ${g.summary}`),
+    ...getGames('en').map((g) => `- [${g.title}](${g.repo}) ([last release](${g.release})): ${g.summary}`),
     '',
     '## Project ideas',
     '',
