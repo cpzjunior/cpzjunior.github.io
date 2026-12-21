@@ -5,7 +5,7 @@
 
 Source code of my personal website: [cpzjunior.github.io](https://cpzjunior.github.io).
 
-The site brings together a short introduction, my books, searchable pages of my writings, bookmarks, and project ideas, and my open projects, in English, Spanish, Italian, and Brazilian Portuguese. My full career history lives on [LinkedIn](https://www.linkedin.com/in/cpzjunior), so it is not repeated here.
+The site brings together a short introduction, my books, my games, searchable pages of my writings, bookmarks, and project ideas, and my open projects, in English, Spanish, Italian, and Brazilian Portuguese. My full career history lives on [LinkedIn](https://www.linkedin.com/in/cpzjunior), so it is not repeated here.
 
 It is built with [Astro](https://astro.build) as a static site and published to GitHub Pages by GitHub Actions.
 
@@ -17,6 +17,7 @@ It is built with [Astro](https://astro.build) as a static site and published to 
 | `src/lib/writings.js` | Reads the articles from the [writings](https://github.com/cpzjunior/writings) repository at build time. |
 | `src/lib/bookmarks.js` | Reads the links from the [bookmarks](https://github.com/cpzjunior/bookmarks) repository at build time. |
 | `src/lib/ideas.js` | Reads the ideas from the [project-ideas](https://github.com/cpzjunior/project-ideas) repository at build time. |
+| `src/lib/games.js` | The games in the Games section. Each one has a 640 × 360 screenshot in `public/games/<slug>.jpg`. |
 | `src/lib/books.js` | List of books and series shown on the home page, with their texts and links. |
 | `src/pages/[...path].astro` | Single route that generates the home page, the writings index, each article, and the bookmarks and ideas pages in every language. |
 | `src/pages/llms.txt.js` | Generates `/llms.txt`, a summary of the site for AI systems. |

@@ -1,0 +1,47 @@
+// Jogos da seção Games, em ordem alfabética de título.
+// A imagem fica em public/games/<slug>.jpg, com 640 x 360 px (um screenshot de gameplay).
+// Para um jogo novo: adicione uma entrada aqui e a imagem em public/games/.
+import { LINKS } from '../i18n.js';
+
+const GAMES = [
+  {
+    slug: 'air-hockey-pro',
+    title: "Air Hockey Pro",
+    summary: {
+      'pt-BR': "Jogo arcade de hóquei no ar feito com MonoGame (C#/.NET), com carreira, mesas especiais, boosts e partidas rápidas.",
+      en: "An air hockey arcade game built with MonoGame (C#/.NET), featuring a career mode, special tables, boost shots, and quick matches.",
+      es: "Juego arcade de hockey de aire hecho con MonoGame (C#/.NET), con modo carrera, mesas especiales, tiros potenciados y partidas rápidas.",
+      it: "Gioco arcade di air hockey realizzato con MonoGame (C#/.NET), con carriera, tavoli speciali, colpi potenziati e partite rapide.",
+    },
+  },
+  {
+    slug: 'crappy-bird',
+    title: "Crappy Bird: Poop Bombing",
+    summary: {
+      'pt-BR': "Jogo arcade didático de voo infinito feito com MonoGame (C#/.NET), onde um pombo urbano voa, lança bombas e coleciona itens cosméticos.",
+      en: "A didactic endless-flight arcade game built with MonoGame (C#/.NET), where a city pigeon flies, drops bombs, and collects cosmetics.",
+      es: "Juego arcade didáctico de vuelo infinito hecho con MonoGame (C#/.NET), donde una paloma urbana vuela, lanza bombas y colecciona cosméticos.",
+      it: "Gioco arcade didattico di volo infinito realizzato con MonoGame (C#/.NET), dove un piccione urbano vola, lancia bombe e colleziona cosmetici.",
+    },
+  },
+  {
+    slug: 'paddle-grand-master',
+    title: "Paddle Grand Master",
+    summary: {
+      'pt-BR': "Jogo arcade inspirado no Pong, feito com MonoGame (C#/.NET), com campeonato, rivais com estilos próprios e código documentado como série didática.",
+      en: "A Pong-inspired arcade game built with MonoGame (C#/.NET), with a championship, rivals with their own styles, and code documented as a teaching series.",
+      es: "Juego arcade inspirado en Pong, hecho con MonoGame (C#/.NET), con campeonato, rivales con estilo propio y código documentado como serie didáctica.",
+      it: "Gioco arcade ispirato a Pong, realizzato con MonoGame (C#/.NET), con campionato, rivali dallo stile proprio e codice documentato come serie didattica.",
+    },
+  },
+];
+
+export function getGames(lang) {
+  return GAMES.map((g) => ({
+    slug: g.slug,
+    title: g.title,
+    summary: g.summary[lang],
+    image: `/games/${g.slug}.jpg`,
+    repo: `${LINKS.github}/${g.slug}`,
+  })).sort((a, b) => a.title.localeCompare(b.title));
+}

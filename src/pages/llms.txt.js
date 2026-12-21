@@ -2,6 +2,7 @@
 import { LINKS, T, articleUrl, bookmarksUrl, ideasUrl } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
 import { getBooks } from '../lib/books.js';
+import { getGames } from '../lib/games.js';
 
 export function GET({ site }) {
   const t = T.en;
@@ -39,14 +40,14 @@ export function GET({ site }) {
       ...group.books.map((b) => `- [${b.title}](${b.readme}) ([AI version](${b.ai}))${b.upcoming ? ' (in progress)' : ''}: ${b.subtitle}`),
       '',
     ]),
+    '## Games',
+    '',
+    ...getGames('en').map((g) => `- [${g.title}](${g.repo}): ${g.summary}`),
+    '',
     '## Project ideas',
     '',
     `- [Searchable project ideas](${abs(ideasUrl('en'))}): ${t.ideasIntro}`,
     `- [Repository](${LINKS.ideasRepo}): Markdown source, in English and Brazilian Portuguese.`,
-    '',
-    '## Projects',
-    '',
-    ...[...t.projectList].sort((a, b) => a[1].localeCompare(b[1])).map(([repo, name, desc]) => `- [${name}](${LINKS.github}/${repo}): ${desc}`),
     '',
     '## Writings',
     '',
@@ -57,6 +58,10 @@ export function GET({ site }) {
         const ai = w.hasAi ? ` ([AI version](${raw(w.folder)}))` : '';
         return `- [${w.langs.en.title}](${page})${ai}${w.langs.en.subtitle ? `: ${w.langs.en.subtitle}` : ''}`;
       }),
+    '',
+    '## Other projects',
+    '',
+    ...[...t.projectList].sort((a, b) => a[1].localeCompare(b[1])).map(([repo, name, desc]) => `- [${name}](${LINKS.github}/${repo}): ${desc}`),
     '',
   ];
 

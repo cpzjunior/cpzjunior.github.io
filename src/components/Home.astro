@@ -5,6 +5,7 @@ import { getWritings } from '../lib/writings.js';
 import { getBookmarks } from '../lib/bookmarks.js';
 import { getIdeas } from '../lib/ideas.js';
 import { getBooks } from '../lib/books.js';
+import { getGames } from '../lib/games.js';
 
 const { lang } = Astro.props;
 const t = T[lang];
@@ -22,6 +23,7 @@ const social = [
 ].sort((a, b) => a[0].localeCompare(b[0]));
 const projects = [...t.projectList].sort((a, b) => a[1].localeCompare(b[1]));
 const books = getBooks(lang);
+const games = getGames(lang);
 ---
 
 <header class="hero">
@@ -39,7 +41,8 @@ const books = getBooks(lang);
 </header>
 
 <main>
-  <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Project Ideas, Projects, Tech Breaking News, Tech Tools, Writings. -->
+  <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Games, Project Ideas, Tech Breaking News, Tech Tools, Writings.
+       Exceção: Other Projects fica por último e lista só o que não aparece em outra seção. -->
   <section>
     <h2>{t.about}</h2>
     {t.aboutText.map((p) => <p>{p}</p>)}
@@ -99,6 +102,25 @@ const books = getBooks(lang);
     ))}
   </section>
 
+  <section>
+    <h2>{t.games}</h2>
+    <!-- Mesmo cartão e grade (.series) da seção Books. -->
+    <div class="series">
+      <ul>
+        {games.map((g) => (
+          <li>
+            <a href={g.repo} class="cover">
+              <img src={g.image} alt={g.title} width="640" height="360" loading="lazy" />
+            </a>
+            <h4>{g.title}</h4>
+            <p>{g.summary}</p>
+            <p class="actions"><a href={g.repo}>GitHub</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   {ideas && (
     <section>
       <h2>{t.ideas}</h2>
@@ -110,18 +132,6 @@ const books = getBooks(lang);
       <p><a href={ideasUrl(lang)}>{t.ideasCount(ideas.total, ideas.total)} →</a></p>
     </section>
   )}
-
-  <section>
-    <h2>{t.projects}</h2>
-    <ul class="entries">
-      {projects.map(([repo, name, desc]) => (
-        <li>
-          <a href={`${LINKS.github}/${repo}`}>{name}</a>
-          <span class="muted">{desc}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
 
   <section>
     <h2>Tech Breaking News</h2>
@@ -153,6 +163,18 @@ const books = getBooks(lang);
       <p><a href={writingsUrl(lang)}>{t.allWritings(writings.length)} →</a></p>
     </section>
   )}
+
+  <section>
+    <h2>{t.otherProjects}</h2>
+    <ul class="entries">
+      {projects.map(([repo, name, desc]) => (
+        <li>
+          <a href={`${LINKS.github}/${repo}`}>{name}</a>
+          <span class="muted">{desc}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 </main>
 
 <Footer lang={lang} />
