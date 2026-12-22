@@ -34,6 +34,16 @@ const GAMES = [
       it: "Gioco arcade ispirato a Pong, realizzato con MonoGame (C#/.NET), con campionato, rivali dallo stile proprio e codice documentato come serie didattica.",
     },
   },
+  {
+    slug: 'slinky-escape',
+    title: "Slinky Escape",
+    summary: {
+      'pt-BR': "Jogo arcade didático de cobra feito com MonoGame (C#/.NET), onde uma cobra gulosa foge do aquário e come tudo pela casa, com modo história e partidas rápidas.",
+      en: "A didactic snake arcade game built with MonoGame (C#/.NET), where a greedy snake escapes its aquarium and eats its way through the house, with a story mode and quick matches.",
+      es: "Juego arcade didáctico de serpiente hecho con MonoGame (C#/.NET), donde una serpiente glotona escapa de su acuario y come todo por la casa, con modo historia y partidas rápidas.",
+      it: "Gioco arcade didattico di serpente realizzato con MonoGame (C#/.NET), dove un serpente goloso fugge dal suo acquario e mangia di tutto per la casa, con modalità storia e partite rapide.",
+    },
+  },
 ];
 
 export function getGames(lang) {
