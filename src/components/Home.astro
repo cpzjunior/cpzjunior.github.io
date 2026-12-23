@@ -43,8 +43,8 @@ const games = getGames(lang);
 <main>
   <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Games, Project Ideas, Tech Breaking News, Tech Tools, Writings.
        Exceção: Other Projects fica por último e lista só o que não aparece em outra seção. -->
-  <section>
-    <h2>{t.about}</h2>
+  <section id="about">
+    <h2>{t.about}<a class="section-anchor" href="#about" aria-label={t.about}>#</a></h2>
     {t.aboutText.map((p) => <p>{p}</p>)}
     <p>
       {t.education}
@@ -55,8 +55,8 @@ const games = getGames(lang);
   </section>
 
   {bookmarks && (
-    <section>
-      <h2>{t.bookmarks}</h2>
+    <section id="bookmarks">
+      <h2>{t.bookmarks}<a class="section-anchor" href="#bookmarks" aria-label={t.bookmarks}>#</a></h2>
       <p>{t.bookmarksHomeText}</p>
       <form class="home-search" role="search" action={bookmarksUrl(lang)} method="get">
         <input type="search" name="q" placeholder={t.bookmarksPlaceholder} aria-label={t.bookmarksSearch} />
@@ -66,8 +66,8 @@ const games = getGames(lang);
     </section>
   )}
 
-  <section>
-    <h2>{t.books}</h2>
+  <section id="books">
+    <h2>{t.books}<a class="section-anchor" href="#books" aria-label={t.books}>#</a></h2>
     {books.map((group) => (
       <div class="series">
         <h3>{group.title}</h3>
@@ -102,8 +102,8 @@ const games = getGames(lang);
     ))}
   </section>
 
-  <section>
-    <h2>{t.games}</h2>
+  <section id="games">
+    <h2>{t.games}<a class="section-anchor" href="#games" aria-label={t.games}>#</a></h2>
     <!-- Mesmo cartão e grade (.series) da seção Books. -->
     <div class="series">
       <ul>
@@ -126,8 +126,8 @@ const games = getGames(lang);
   </section>
 
   {ideas && (
-    <section>
-      <h2>{t.ideas}</h2>
+    <section id="ideas">
+      <h2>{t.ideas}<a class="section-anchor" href="#ideas" aria-label={t.ideas}>#</a></h2>
       <p>{t.ideasHomeText}</p>
       <form class="home-search" role="search" action={ideasUrl(lang)} method="get">
         <input type="search" name="q" placeholder={t.ideasPlaceholder} aria-label={`${t.bookmarksSearch}: ${t.ideas}`} />
@@ -137,21 +137,21 @@ const games = getGames(lang);
     </section>
   )}
 
-  <section>
-    <h2>Tech Breaking News</h2>
+  <section id="tech-breaking-news">
+    <h2>Tech Breaking News<a class="section-anchor" href="#tech-breaking-news" aria-label="Tech Breaking News">#</a></h2>
     <p>{t.techNewsText}</p>
     <p><a href={techNewsUrl(lang)}>{t.techNewsLink} →</a></p>
   </section>
 
-  <section>
-    <h2>Tech Tools</h2>
+  <section id="tech-tools">
+    <h2>Tech Tools<a class="section-anchor" href="#tech-tools" aria-label="Tech Tools">#</a></h2>
     <p>{t.techToolsText}</p>
     <p><a href={techToolsUrl(lang)}>{t.techToolsLink} →</a></p>
   </section>
 
   {latest.length > 0 && (
-    <section>
-      <h2>{t.writings}</h2>
+    <section id="writings">
+      <h2>{t.writings}<a class="section-anchor" href="#writings" aria-label={t.writings}>#</a></h2>
       <form class="home-search" role="search" action={writingsUrl(lang)} method="get">
         <input type="search" name="q" placeholder={t.writingsPlaceholder} aria-label={`${t.bookmarksSearch}: ${t.writings}`} />
         <button type="submit">{t.bookmarksSearch}</button>
@@ -168,8 +168,8 @@ const games = getGames(lang);
     </section>
   )}
 
-  <section>
-    <h2>{t.otherProjects}</h2>
+  <section id="other-projects">
+    <h2>{t.otherProjects}<a class="section-anchor" href="#other-projects" aria-label={t.otherProjects}>#</a></h2>
     <ul class="entries">
       {projects.map(([repo, name, desc]) => (
         <li>
@@ -197,6 +197,17 @@ const games = getGames(lang);
   .role { color: var(--muted); margin: 0 0 0.75rem; }
   .links { font-size: 0.95rem; }
   .links span { color: var(--muted); margin: 0 0.35rem; }
+
+  .section-anchor {
+    margin-left: 0.45rem;
+    color: var(--muted);
+    opacity: 0.55;
+    transition: opacity 150ms ease;
+  }
+  h2:hover .section-anchor,
+  .section-anchor:focus-visible {
+    opacity: 1;
+  }
 
   .cover img {
     display: block;
