@@ -35,13 +35,23 @@ const GAMES = [
     },
   },
   {
+    slug: 'seiji-man',
+    title: "Seiji-Man",
+    summary: {
+      'pt-BR': "Jogo arcade didático de labirinto feito com MonoGame (C#/.NET), uma sátira política em que um político corrupto recolhe impostos, apaga provas e foge dos investigadores.",
+      en: "A didactic maze arcade game built with MonoGame (C#/.NET), a political satire where a corrupt politician collects taxes, destroys evidence, and runs from investigators.",
+      es: "Juego arcade didáctico de laberinto hecho con MonoGame (C#/.NET), una sátira política donde un político corrupto recauda impuestos, destruye pruebas y huye de los investigadores.",
+      it: "Gioco arcade didattico di labirinto realizzato con MonoGame (C#/.NET), una satira politica dove un politico corrotto raccoglie tasse, distrugge prove e fugge dagli investigatori.",
+    },
+  },
+  {
     slug: 'slinky-escape',
     title: "Slinky Escape",
     summary: {
-      'pt-BR': "Jogo arcade didático de cobra feito com MonoGame (C#/.NET), onde uma cobra gulosa foge do aquário e come tudo pela casa, com modo história e partidas rápidas.",
-      en: "A didactic snake arcade game built with MonoGame (C#/.NET), where a greedy snake escapes its aquarium and eats its way through the house, with a story mode and quick matches.",
-      es: "Juego arcade didáctico de serpiente hecho con MonoGame (C#/.NET), donde una serpiente glotona escapa de su acuario y come todo por la casa, con modo historia y partidas rápidas.",
-      it: "Gioco arcade didattico di serpente realizzato con MonoGame (C#/.NET), dove un serpente goloso fugge dal suo acquario e mangia di tutto per la casa, con modalità storia e partite rapide.",
+      'pt-BR': "Jogo arcade didático de cobra feito com MonoGame (C#/.NET), onde uma cobra gulosa foge do terrário e come tudo pela casa, com modo história e partidas rápidas.",
+      en: "A didactic snake arcade game built with MonoGame (C#/.NET), where a greedy snake escapes its terrarium and eats its way through the house, with a story mode and quick matches.",
+      es: "Juego arcade didáctico de serpiente hecho con MonoGame (C#/.NET), donde una serpiente glotona escapa de su terrario y come todo por la casa, con modo historia y partidas rápidas.",
+      it: "Gioco arcade didattico di serpente realizzato con MonoGame (C#/.NET), dove un serpente goloso fugge dal suo terrario e mangia di tutto per la casa, con modalità storia e partite rapide.",
     },
   },
 ];
