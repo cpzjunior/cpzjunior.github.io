@@ -25,6 +25,16 @@ const GAMES = [
     },
   },
   {
+    slug: 'minezone-pathfinder',
+    title: "Minezone Pathfinder",
+    summary: {
+      'pt-BR': "Jogo didático de lógica e estratégia inspirado em Campo Minado, feito com MonoGame (C#/.NET), onde você usa números e um scanner limitado para traçar uma rota segura.",
+      en: "A didactic logic and strategy game inspired by Minesweeper, built with MonoGame (C#/.NET), where you use numbers and a limited scanner to plot a safe route.",
+      es: "Juego didáctico de lógica y estrategia inspirado en Buscaminas, hecho con MonoGame (C#/.NET), donde usas números y un escáner limitado para trazar una ruta segura.",
+      it: "Gioco didattico di logica e strategia ispirato a Campo minato, realizzato con MonoGame (C#/.NET), dove usi i numeri e uno scanner limitato per tracciare un percorso sicuro.",
+    },
+  },
+  {
     slug: 'paddle-grand-master',
     title: "Paddle Grand Master",
     summary: {
@@ -32,6 +42,16 @@ const GAMES = [
       en: "A Pong-inspired arcade game built with MonoGame (C#/.NET), with a championship, rivals with their own styles, and code documented as a teaching series.",
       es: "Juego arcade inspirado en Pong, hecho con MonoGame (C#/.NET), con campeonato, rivales con estilo propio y código documentado como serie didáctica.",
       it: "Gioco arcade ispirato a Pong, realizzato con MonoGame (C#/.NET), con campionato, rivali dallo stile proprio e codice documentato come serie didattica.",
+    },
+  },
+  {
+    slug: 'parasite-shooter',
+    title: "Parasite Shooter: Microscopic Menace",
+    summary: {
+      'pt-BR': "Jogo didático de tiro top-down feito com MonoGame (C#/.NET), onde você controla um parasita, infecta células e enfrenta o sistema imunológico de um hospedeiro.",
+      en: "A didactic top-down shooter built with MonoGame (C#/.NET), where you play as a parasite, infect cells, and face a host's immune system.",
+      es: "Juego didáctico de disparos desde arriba hecho con MonoGame (C#/.NET), donde controlas a un parásito, infectas células y te enfrentas al sistema inmunitario de un huésped.",
+      it: "Gioco sparatutto dall'alto didattico realizzato con MonoGame (C#/.NET), dove controlli un parassita, infetti le cellule e affronti il sistema immunitario dell'ospite.",
     },
   },
   {
