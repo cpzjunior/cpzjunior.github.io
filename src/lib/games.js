@@ -6,7 +6,7 @@ import { LINKS } from '../i18n.js';
 const GAMES = [
   {
     slug: 'air-hockey-pro',
-    title: "Air Hockey Pro",
+    title: "Air Hockey Pro: The Path to Glory",
     summary: {
       'pt-BR': "Jogo arcade de hóquei no ar feito com MonoGame (C#/.NET), com carreira, mesas especiais, boosts e partidas rápidas.",
       en: "An air hockey arcade game built with MonoGame (C#/.NET), featuring a career mode, special tables, boost shots, and quick matches.",
@@ -26,7 +26,7 @@ const GAMES = [
   },
   {
     slug: 'dice-conquest',
-    title: "Dice Conquest",
+    title: "Dice Conquest: The High Roller’s War",
     summary: {
       'pt-BR': "Jogo de estratégia e conquista por turnos feito com MonoGame (C#/.NET), onde você expande territórios, comanda exércitos baseados em dados e enfrenta forças rivais em terrenos variados.",
       en: "A turn-based strategy and conquest game built with MonoGame (C#/.NET), where you expand territories, command dice-based armies, and battle opposing forces across varied terrain.",
@@ -36,7 +36,7 @@ const GAMES = [
   },
   {
     slug: 'elemental-bombs',
-    title: "Elemental Bombs",
+    title: "Elemental Bombs: Chain Reactions",
     summary: {
       'pt-BR': "Jogo de ação e quebra-cabeça feito com MonoGame (C#/.NET), onde você usa bombas elementais para alterar ambientes destrutíveis, provocar reações em cadeia e derrotar inimigos.",
       en: "An action and puzzle game built with MonoGame (C#/.NET), where you use elemental bombs to manipulate destructible environments, trigger chain reactions, and defeat enemies.",
@@ -46,7 +46,7 @@ const GAMES = [
   },
   {
     slug: 'extreme-ironing-championship',
-    title: "Extreme Ironing Championship",
+    title: "Extreme Ironing Championship: Flat Out Peril",
     summary: {
       'pt-BR': "Jogo de esporte e aventura feito com MonoGame (C#/.NET), onde você compete em desafios extremos de passar roupa em ambientes perigosos, combinando atividades físicas, precisão e apresentações criativas.",
       en: "A sports and adventure game built with MonoGame (C#/.NET), where you compete in extreme ironing challenges across dangerous environments, combining physical activities with precision ironing and creative performances.",
@@ -56,7 +56,7 @@ const GAMES = [
   },
   {
     slug: 'galactic-border-control',
-    title: "Galactic Border Control",
+    title: "Galactic Border Control: Human Quarantine",
     summary: {
       'pt-BR': "Jogo satírico de gestão espacial feito com MonoGame (C#/.NET), onde você aplica a quarentena intergaláctica da Terra, inspeciona cargas suspeitas, confisca tecnologia alienígena e monitora atividades humanas.",
       en: "A satirical sci-fi management game built with MonoGame (C#/.NET), where you enforce Earth's intergalactic quarantine, inspect suspicious cargo, confiscate alien technology, and monitor human activities.",
@@ -66,7 +66,7 @@ const GAMES = [
   },
   {
     slug: 'infinite-backrooms-manager',
-    title: "Infinite Backrooms Manager",
+    title: "Infinite Backrooms Manager: Entity-Proof Audit",
     summary: {
       'pt-BR': "Jogo didático de minijogos absurdos no Backrooms feito com MonoGame (C#/.NET), onde você protege uma caneca viva, foge da escuridão e enfrenta criaturas e tarefas bizarras durante o expediente.",
       en: "A didactic game of absurd minigames set in the Backrooms, built with MonoGame (C#/.NET), where you protect a living mug, outrun the dark, and face bizarre creatures and tasks during your shift.",
@@ -76,7 +76,7 @@ const GAMES = [
   },
   {
     slug: 'minezone-pathfinder',
-    title: "Minezone Pathfinder",
+    title: "Minezone Pathfinder: Creating the Safe Route",
     summary: {
       'pt-BR': "Jogo didático de lógica e estratégia inspirado em Campo Minado, feito com MonoGame (C#/.NET), onde você usa números e um scanner limitado para traçar uma rota segura.",
       en: "A didactic logic and strategy game inspired by Minesweeper, built with MonoGame (C#/.NET), where you use numbers and a limited scanner to plot a safe route.",
@@ -86,7 +86,7 @@ const GAMES = [
   },
   {
     slug: 'paddle-grand-master',
-    title: "Paddle Grand Master",
+    title: "Paddle Grand Master: The World Circuit",
     summary: {
       'pt-BR': "Jogo arcade inspirado no Pong, feito com MonoGame (C#/.NET), com campeonato, rivais com estilos próprios e código documentado como série didática.",
       en: "A Pong-inspired arcade game built with MonoGame (C#/.NET), with a championship, rivals with their own styles, and code documented as a teaching series.",
@@ -106,7 +106,7 @@ const GAMES = [
   },
   {
     slug: 'seiji-man',
-    title: "Seiji-Man",
+    title: "Seiji-Man: Public Money Dash",
     summary: {
       'pt-BR': "Jogo arcade didático de labirinto feito com MonoGame (C#/.NET), uma sátira política em que um político corrupto recolhe impostos, apaga provas e foge dos investigadores.",
       en: "A didactic maze arcade game built with MonoGame (C#/.NET), a political satire where a corrupt politician collects taxes, destroys evidence, and runs from investigators.",
@@ -116,7 +116,7 @@ const GAMES = [
   },
   {
     slug: 'shared-stack-duel',
-    title: "Shared Stack Duel",
+    title: "Shared Stack Duel: One Board, Two Rivals",
     summary: {
       'pt-BR': "Jogo competitivo de quebra-cabeça com blocos feito com MonoGame (C#/.NET), onde dois jogadores compartilham um tabuleiro, alternam peças em queda e manipulam o campo para superar o adversário.",
       en: "A competitive block-stacking puzzle game built with MonoGame (C#/.NET), where two players share a single board, take turns placing falling pieces, and manipulate the playing field to outlast their opponent.",
@@ -126,7 +126,7 @@ const GAMES = [
   },
   {
     slug: 'slinky-escape',
-    title: "Slinky Escape",
+    title: "Slinky Escape: No Cage Can Hold My Hunger",
     summary: {
       'pt-BR': "Jogo arcade didático de cobra feito com MonoGame (C#/.NET), onde uma cobra gulosa foge do terrário e come tudo pela casa, com modo história e partidas rápidas.",
       en: "A didactic snake arcade game built with MonoGame (C#/.NET), where a greedy snake escapes its terrarium and eats its way through the house, with a story mode and quick matches.",
@@ -136,7 +136,7 @@ const GAMES = [
   },
   {
     slug: 'the-counterspy',
-    title: "The Counterspy",
+    title: "The Counterspy: Infiltrate, Disguise, Discover",
     summary: {
       'pt-BR': "Jogo de infiltração e espionagem feito com MonoGame (C#/.NET), onde você invade edifícios corporativos, se disfarça de funcionário, investiga atividades suspeitas e identifica agentes infiltrados sem ser descoberto.",
       en: "A stealth and espionage game built with MonoGame (C#/.NET), where you infiltrate corporate buildings, disguise yourself as an employee, investigate suspicious activities, and identify undercover agents without getting caught.",
@@ -146,7 +146,7 @@ const GAMES = [
   },
   {
     slug: 'to-the-moon-and-beyond',
-    title: "To the Moon and Beyond",
+    title: "To the Moon and Beyond: One Leap For My Cheese",
     summary: {
       'pt-BR': "Jogo casual de plataforma vertical feito com MonoGame (C#/.NET), onde você usa um pogo e física de baixa gravidade para saltar entre meteoritos, dominar impulsos especiais e perseguir seu queijo perdido no espaço.",
       en: "A casual vertical platformer built with MonoGame (C#/.NET), where you use a pogo stick and low-gravity physics to jump across meteorites, master special bounces, and chase your lost cheese into space.",
@@ -156,7 +156,7 @@ const GAMES = [
   },
   {
     slug: 'trebucket-siege',
-    title: "Trebucket Siege",
+    title: "Trebucket Siege: Ballistic Warfare in Motion",
     summary: {
       'pt-BR': "Jogo de ação e estratégia feito com MonoGame (C#/.NET), onde você comanda trabucos móveis, calcula trajetórias balísticas, destrói fortificações inimigas e defende suas máquinas de cerco contra ameaças.",
       en: "An action and strategy game built with MonoGame (C#/.NET), where you command mobile trebuchets, calculate ballistic trajectories, destroy enemy fortifications, and defend your siege engines against active threats.",
