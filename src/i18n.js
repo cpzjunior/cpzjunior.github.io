@@ -88,7 +88,7 @@ export const T = {
       'Carlos Zanoveli: arquiteto de soluções e líder técnico. Escritos sobre arquitetura, inteligência artificial, gestão, empreendedorismo e decisões.',
     about: 'Sobre',
     aboutText: [
-      'Sou arquiteto de soluções e líder técnico, com mais de 15 anos de experiência em desenvolvimento de software, arquitetura e gestão de projetos. Hoje trabalho com pagamentos e serviços bancários (BaaS) no mercado financeiro, conduzindo iniciativas estratégicas em ambientes de microsserviços, cloud e integrações via API.',
+      'Sou arquiteto de soluções e líder técnico, com mais de 15 anos de experiência em desenvolvimento de software, arquitetura e gestão de projetos. Hoje trabalho no mercado financeiro, conduzindo iniciativas estratégicas em ambientes de microsserviços, cloud e integrações via API.',
       'Me interessa entender como decisões são tomadas, em sistemas, em empresas e na vida. É sobre isso que escrevo: arquitetura, inteligência artificial, gestão, empreendedorismo e o que aprendo tentando equilibrar tudo isso. Boa parte desses textos vira projeto aberto no GitHub.',
       'Fundei e presidi a ONG Se Doar, que por quase cinco anos conectou pessoas e empresas a projetos sociais, somando cerca de 2.400 horas de voluntariado. Fora do trabalho, gosto de games, RPG e música.',
     ],
@@ -164,7 +164,7 @@ export const T = {
       'Carlos Zanoveli: solutions architect and technical leader. Writings on architecture, artificial intelligence, management, entrepreneurship, and decisions.',
     about: 'About',
     aboutText: [
-      "I'm a solutions architect and technical leader with over 15 years of experience in software development, architecture, and project management. I currently work with payments and Banking as a Service (BaaS) in the financial industry, leading strategic initiatives built on microservices, cloud, and API integrations.",
+      "I'm a solutions architect and technical leader with over 15 years of experience in software development, architecture, and project management. I currently work in the financial industry, leading strategic initiatives built on microservices, cloud, and API integrations.",
       "I'm interested in how decisions are made, in systems, in companies, and in life. That's what I write about: architecture, artificial intelligence, management, entrepreneurship, and what I learn while trying to balance all of it. Many of these writings become open projects on GitHub.",
       'I founded and chaired the NGO Se Doar, which for almost five years connected people and companies with social projects, adding up to about 2,400 volunteer hours. Outside work, I enjoy games, RPGs, and music.',
     ],
@@ -240,7 +240,7 @@ export const T = {
       'Carlos Zanoveli: arquitecto de soluciones y líder técnico. Escritos sobre arquitectura, inteligencia artificial, gestión, emprendimiento y decisiones.',
     about: 'Sobre mí',
     aboutText: [
-      'Soy arquitecto de soluciones y líder técnico, con más de 15 años de experiencia en desarrollo de software, arquitectura y gestión de proyectos. Actualmente trabajo con pagos y servicios bancarios (BaaS) en el mercado financiero, liderando iniciativas estratégicas en entornos de microservicios, cloud e integraciones mediante API.',
+      'Soy arquitecto de soluciones y líder técnico, con más de 15 años de experiencia en desarrollo de software, arquitectura y gestión de proyectos. Actualmente trabajo en el mercado financiero, liderando iniciativas estratégicas en entornos de microservicios, cloud e integraciones mediante API.',
       'Me interesa entender cómo se toman las decisiones, en los sistemas, en las empresas y en la vida. Sobre eso escribo: arquitectura, inteligencia artificial, gestión, emprendimiento y lo que aprendo intentando equilibrar todo eso. Buena parte de estos textos se convierte en proyectos abiertos en GitHub.',
       'Fundé y presidí la ONG Se Doar, que durante casi cinco años conectó a personas y empresas con proyectos sociales, sumando cerca de 2.400 horas de voluntariado. Fuera del trabajo, me gustan los videojuegos, el rol y la música.',
     ],
@@ -316,7 +316,7 @@ export const T = {
       "Carlos Zanoveli: architetto di soluzioni e leader tecnico. Scritti su architettura, intelligenza artificiale, management, imprenditorialità e decisioni.",
     about: 'Chi sono',
     aboutText: [
-      "Sono un architetto di soluzioni e leader tecnico, con oltre 15 anni di esperienza in sviluppo software, architettura e gestione di progetti. Oggi lavoro con pagamenti e servizi bancari (BaaS) nel mercato finanziario, guidando iniziative strategiche in ambienti a microservizi, cloud e integrazioni tramite API.",
+      "Sono un architetto di soluzioni e leader tecnico, con oltre 15 anni di esperienza in sviluppo software, architettura e gestione di progetti. Oggi lavoro nel mercato finanziario, guidando iniziative strategiche in ambienti a microservizi, cloud e integrazioni tramite API.",
       "Mi interessa capire come si prendono le decisioni, nei sistemi, nelle aziende e nella vita. È di questo che scrivo: architettura, intelligenza artificiale, management, imprenditorialità e ciò che imparo cercando di bilanciare tutto questo. Molti di questi testi diventano progetti aperti su GitHub.",
       "Ho fondato e presieduto la ONG Se Doar, che per quasi cinque anni ha messo in contatto persone e aziende con progetti sociali, per un totale di circa 2.400 ore di volontariato. Fuori dal lavoro, mi piacciono i videogiochi, i giochi di ruolo e la musica.",
     ],

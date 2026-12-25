@@ -65,6 +65,16 @@ const GAMES = [
     },
   },
   {
+    slug: 'infinite-backrooms-manager',
+    title: "Infinite Backrooms Manager",
+    summary: {
+      'pt-BR': "Jogo didático de minijogos absurdos no Backrooms feito com MonoGame (C#/.NET), onde você protege uma caneca viva, foge da escuridão e enfrenta criaturas e tarefas bizarras durante o expediente.",
+      en: "A didactic game of absurd minigames set in the Backrooms, built with MonoGame (C#/.NET), where you protect a living mug, outrun the dark, and face bizarre creatures and tasks during your shift.",
+      es: "Juego didáctico de minijuegos absurdos en los Backrooms hecho con MonoGame (C#/.NET), donde proteges una taza viviente, huyes de la oscuridad y enfrentas criaturas y tareas bizarras durante tu turno.",
+      it: "Gioco didattico di minigiochi assurdi nei Backrooms realizzato con MonoGame (C#/.NET), dove proteggi una tazza vivente, fuggi dall'oscurità e affronti creature e compiti bizzarri durante il turno.",
+    },
+  },
+  {
     slug: 'minezone-pathfinder',
     title: "Minezone Pathfinder",
     summary: {
