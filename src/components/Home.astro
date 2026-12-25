@@ -42,7 +42,7 @@ const games = getGames(lang);
 
 <main>
   <!-- Seções em ordem alfabética (nomes em inglês): About, Bookmarks, Books, Games, Project Ideas, Tech Breaking News, Tech Tools, Writings.
-       Exceção: Other Projects fica por último e lista só o que não aparece em outra seção. -->
+       Exceções: Other Projects, que lista só o que não aparece em outra seção, e What I'm Working On ficam por último, nessa ordem. -->
   <section id="about">
     <h2>{t.about}<a class="section-anchor" href="#about" aria-label={t.about}>#</a></h2>
     {t.aboutText.map((p) => <p>{p}</p>)}
@@ -179,6 +179,18 @@ const games = getGames(lang);
       ))}
     </ul>
   </section>
+
+  <section id="working-on">
+    <h2>{t.workingOn}<a class="section-anchor" href="#working-on" aria-label={t.workingOn}>#</a></h2>
+    {Object.entries(t.workingOnList).map(([key, items]) => (
+      <>
+        <h3>{t[key]}</h3>
+        <ul class="working-on">
+          {items.map((item) => <li>{item}</li>)}
+        </ul>
+      </>
+    ))}
+  </section>
 </main>
 
 <Footer lang={lang} />
@@ -265,4 +277,8 @@ const games = getGames(lang);
   .entries { list-style: none; padding: 0; margin: 0 0 1rem; }
   .entries li { margin-bottom: 1rem; }
   .entries li > span { display: block; font-size: 0.92rem; line-height: 1.5; }
+
+  #working-on h3 { margin: 1.5rem 0 0.5rem; font-size: 1.1rem; }
+  .working-on { padding-left: 1.25rem; margin: 0 0 1rem; }
+  .working-on li { margin-bottom: 0.5rem; }
 </style>

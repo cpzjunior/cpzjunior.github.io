@@ -121,6 +121,23 @@ export const T = {
       ["repo-sync", "Repo Sync", "Módulo PowerShell para gerenciar vários repositórios Git de uma vez: status, pull em lote seguro e arquivos não commitados nem ignorados."],
       ['skills', 'Skills', 'Coleção de skills para agentes de IA, organizadas por domínio e compatíveis com o formato aberto Agent Skills.'],
     ],
+    workingOn: 'No que estou trabalhando',
+    workingOnList: {
+      books: [
+        'Publicação gratuita do "Guia de Arquitetura de Decisão" e da coleção "Codex Existentiae" (Universum Arcanum) nas lojas e plataformas que não cobram por isso: Draft2Digital, Google Play Livros, Leanpub, Zenodo, Internet Archive, etc. Previsão: Q1 2027.',
+        'Escrita e publicação, nos mesmos canais, de mais dois livros do Universum Arcanum, com títulos a definir. Previsão: Q1 2027.',
+        'Escrita e publicação, também nesses canais, do "Guia do Arquiteto-Gestor", do "Guia do Arquiteto-Empreendedor" e do "Guia do Arquiteto na Era das IAs". Previsão: Q2 2027.',
+      ],
+      games: [
+        'Adaptação para Android e Web dos 16 jogos em MonoGame já publicados. Previsão: Q1 2027.',
+        'Publicação gratuita desses jogos nas lojas e plataformas que não cobram por isso: itch.io, Game Jolt, F-Droid e Flathub. Previsão: Q1 2027.',
+        'Seleção de novos jogos, entre os mais simples do repositório project-ideas, para implementar e publicar conforme o tempo disponível. Meta: cerca de um por quadrimestre.',
+      ],
+      otherProjects: [
+        'Implementação do projeto social-medias, para organizar minhas redes sociais. Previsão: Q1 2027.',
+        'Publicação dos módulos PowerShell (Market Price, Repo Stars e Repo Sync) na PowerShell Gallery. Previsão: Q1 2027.',
+      ],
+    },
     back: 'Voltar',
     readOtherLangs: 'Este texto em',
     sourceNote: 'Fonte, histórico e versão para IA no',
@@ -197,6 +214,23 @@ export const T = {
       ["repo-sync", "Repo Sync", "A PowerShell module for managing many Git repositories at once: status overview, safe bulk pull, and files neither committed nor ignored."],
       ['skills', 'Skills', 'A collection of agent skills organized by domain and compatible with the open Agent Skills format.'],
     ],
+    workingOn: 'What I\'m Working On',
+    workingOnList: {
+      books: [
+        'Publishing the "Decision Architecture Handbook" and the "Codex Existentiae" collection (Universum Arcanum) for free on stores and platforms that don\'t charge authors: Draft2Digital, Google Play Books, Leanpub, Zenodo, Internet Archive, etc. Expected: Q1 2027.',
+        'Writing two more Universum Arcanum books, titles to be defined, and publishing them through the same channels. Expected: Q1 2027.',
+        'Writing "The Architect-Manager Handbook", "The Architect-Entrepreneur Handbook", and "The Architect in the Age of AIs", also to be published through these channels. Expected: Q2 2027.',
+      ],
+      games: [
+        'Porting the 16 published MonoGame games to Android and Web. Expected: Q1 2027.',
+        'Publishing these games for free on stores and platforms that don\'t charge developers: itch.io, Game Jolt, F-Droid, and Flathub. Expected: Q1 2027.',
+        'Selecting new games, among the simplest in the project-ideas repository, to implement and publish as time allows. Goal: around one every four months.',
+      ],
+      otherProjects: [
+        'Implementing the social-medias project to organize my social networks. Expected: Q1 2027.',
+        'Publishing the PowerShell modules (Market Price, Repo Stars, and Repo Sync) to the PowerShell Gallery. Expected: Q1 2027.',
+      ],
+    },
     back: 'Back',
     readOtherLangs: 'This text in',
     sourceNote: 'Source, history, and AI version on',
@@ -273,6 +307,23 @@ export const T = {
       ["repo-sync", "Repo Sync", "Módulo de PowerShell para gestionar varios repositorios Git a la vez: estado, pull en lote seguro y archivos ni confirmados ni ignorados."],
       ['skills', 'Skills', 'Colección de skills para agentes de IA, organizadas por dominio y compatibles con el formato abierto Agent Skills.'],
     ],
+    workingOn: 'En qué estoy trabajando',
+    workingOnList: {
+      books: [
+        'Publicación gratuita de la "Guía de Arquitectura de Decisiones" y de la colección "Codex Existentiae" (Universum Arcanum) en las tiendas y plataformas que no cobran por ello: Draft2Digital, Google Play Libros, Leanpub, Zenodo, Internet Archive, etc. Previsión: Q1 2027.',
+        'Escritura y publicación, en los mismos canales, de dos libros más del Universum Arcanum, con títulos por definir. Previsión: Q1 2027.',
+        'Escritura y publicación, también en estos canales, de la "Guía del Arquitecto-Gestor", la "Guía del Arquitecto-Emprendedor" y la "Guía del Arquitecto en la Era de las IA". Previsión: Q2 2027.',
+      ],
+      games: [
+        'Adaptación a Android y Web de los 16 juegos en MonoGame ya publicados. Previsión: Q1 2027.',
+        'Publicación gratuita de estos juegos en las tiendas y plataformas que no cobran por ello: itch.io, Game Jolt, F-Droid y Flathub. Previsión: Q1 2027.',
+        'Selección de nuevos juegos, entre los más sencillos del repositorio project-ideas, para implementar y publicar según el tiempo disponible. Meta: alrededor de uno cada cuatro meses.',
+      ],
+      otherProjects: [
+        'Implementación del proyecto social-medias para organizar mis redes sociales. Previsión: Q1 2027.',
+        'Publicación de los módulos de PowerShell (Market Price, Repo Stars y Repo Sync) en la PowerShell Gallery. Previsión: Q1 2027.',
+      ],
+    },
     back: 'Volver',
     readOtherLangs: 'Este texto en',
     sourceNote: 'Fuente, historial y versión para IA en',
@@ -349,6 +400,23 @@ export const T = {
       ["repo-sync", "Repo Sync", "Modulo PowerShell per gestire più repository Git insieme: stato, pull in blocco sicuro e file né committati né ignorati."],
       ['skills', 'Skills', 'Una raccolta di skill per agenti IA, organizzate per dominio e compatibili con il formato aperto Agent Skills.'],
     ],
+    workingOn: 'A cosa sto lavorando',
+    workingOnList: {
+      books: [
+        'Pubblicazione gratuita della "Guida all\'Architettura delle Decisioni" e della collana "Codex Existentiae" (Universum Arcanum) negli store e sulle piattaforme che non richiedono costi di pubblicazione: Draft2Digital, Google Play Libri, Leanpub, Zenodo, Internet Archive, ecc. Previsione: Q1 2027.',
+        'Scrittura e pubblicazione, sugli stessi canali, di altri due libri dell\'Universum Arcanum, con titoli da definire. Previsione: Q1 2027.',
+        'Scrittura e pubblicazione, sempre su questi canali, della "Guida dell\'Architetto-Manager", della "Guida dell\'Architetto-Imprenditore" e della "Guida dell\'Architetto nell\'Era delle IA". Previsione: Q2 2027.',
+      ],
+      games: [
+        'Adattamento per Android e Web dei 16 giochi in MonoGame già pubblicati. Previsione: Q1 2027.',
+        'Pubblicazione gratuita di questi giochi negli store e sulle piattaforme che non richiedono costi di pubblicazione: itch.io, Game Jolt, F-Droid e Flathub. Previsione: Q1 2027.',
+        'Selezione di nuovi giochi, tra i più semplici del repository project-ideas, da implementare e pubblicare in base al tempo disponibile. Obiettivo: circa uno ogni quattro mesi.',
+      ],
+      otherProjects: [
+        'Implementazione del progetto social-medias per organizzare i miei social network. Previsione: Q1 2027.',
+        'Pubblicazione dei moduli PowerShell (Market Price, Repo Stars e Repo Sync) sulla PowerShell Gallery. Previsione: Q1 2027.',
+      ],
+    },
     back: 'Indietro',
     readOtherLangs: 'Questo testo in',
     sourceNote: 'Fonte, cronologia e versione per IA su',
