@@ -25,6 +25,46 @@ const GAMES = [
     },
   },
   {
+    slug: 'dice-conquest',
+    title: "Dice Conquest",
+    summary: {
+      'pt-BR': "Jogo de estratégia e conquista por turnos feito com MonoGame (C#/.NET), onde você expande territórios, comanda exércitos baseados em dados e enfrenta forças rivais em terrenos variados.",
+      en: "A turn-based strategy and conquest game built with MonoGame (C#/.NET), where you expand territories, command dice-based armies, and battle opposing forces across varied terrain.",
+      es: "Juego de estrategia y conquista por turnos hecho con MonoGame (C#/.NET), donde expandes territorios, comandas ejércitos basados en dados y luchas contra fuerzas rivales en terrenos variados.",
+      it: "Gioco di strategia e conquista a turni realizzato con MonoGame (C#/.NET), dove espandi territori, comandi eserciti basati sui dadi e affronti forze rivali su terreni diversi.",
+    },
+  },
+  {
+    slug: 'elemental-bombs',
+    title: "Elemental Bombs",
+    summary: {
+      'pt-BR': "Jogo de ação e quebra-cabeça feito com MonoGame (C#/.NET), onde você usa bombas elementais para alterar ambientes destrutíveis, provocar reações em cadeia e derrotar inimigos.",
+      en: "An action and puzzle game built with MonoGame (C#/.NET), where you use elemental bombs to manipulate destructible environments, trigger chain reactions, and defeat enemies.",
+      es: "Juego de acción y puzles hecho con MonoGame (C#/.NET), donde usas bombas elementales para modificar entornos destructibles, provocar reacciones en cadena y derrotar enemigos.",
+      it: "Gioco d'azione e rompicapo realizzato con MonoGame (C#/.NET), dove usi bombe elementali per modificare ambienti distruttibili, provocare reazioni a catena e sconfiggere i nemici.",
+    },
+  },
+  {
+    slug: 'extreme-ironing-championship',
+    title: "Extreme Ironing Championship",
+    summary: {
+      'pt-BR': "Jogo de esporte e aventura feito com MonoGame (C#/.NET), onde você compete em desafios extremos de passar roupa em ambientes perigosos, combinando atividades físicas, precisão e apresentações criativas.",
+      en: "A sports and adventure game built with MonoGame (C#/.NET), where you compete in extreme ironing challenges across dangerous environments, combining physical activities with precision ironing and creative performances.",
+      es: "Juego de deportes y aventura hecho con MonoGame (C#/.NET), donde compites en desafíos extremos de planchado en ambientes peligrosos, combinando actividades físicas, precisión y actuaciones creativas.",
+      it: "Gioco sportivo e d'avventura realizzato con MonoGame (C#/.NET), dove gareggi in sfide estreme di stiratura in ambienti pericolosi, combinando attività fisiche, precisione e performance creative.",
+    },
+  },
+  {
+    slug: 'galactic-border-control',
+    title: "Galactic Border Control",
+    summary: {
+      'pt-BR': "Jogo satírico de gestão espacial feito com MonoGame (C#/.NET), onde você aplica a quarentena intergaláctica da Terra, inspeciona cargas suspeitas, confisca tecnologia alienígena e monitora atividades humanas.",
+      en: "A satirical sci-fi management game built with MonoGame (C#/.NET), where you enforce Earth's intergalactic quarantine, inspect suspicious cargo, confiscate alien technology, and monitor human activities.",
+      es: "Juego satírico de gestión de ciencia ficción hecho con MonoGame (C#/.NET), donde haces cumplir la cuarentena intergaláctica de la Tierra, inspeccionas cargas sospechosas, confiscas tecnología alienígena y vigilas actividades humanas.",
+      it: "Gioco satirico di gestione fantascientifica realizzato con MonoGame (C#/.NET), dove fai rispettare la quarantena intergalattica della Terra, controlli merci sospette, sequestri tecnologia aliena e sorvegli le attività umane.",
+    },
+  },
+  {
     slug: 'minezone-pathfinder',
     title: "Minezone Pathfinder",
     summary: {
@@ -65,6 +105,16 @@ const GAMES = [
     },
   },
   {
+    slug: 'shared-stack-duel',
+    title: "Shared Stack Duel",
+    summary: {
+      'pt-BR': "Jogo competitivo de quebra-cabeça com blocos feito com MonoGame (C#/.NET), onde dois jogadores compartilham um tabuleiro, alternam peças em queda e manipulam o campo para superar o adversário.",
+      en: "A competitive block-stacking puzzle game built with MonoGame (C#/.NET), where two players share a single board, take turns placing falling pieces, and manipulate the playing field to outlast their opponent.",
+      es: "Juego competitivo de puzles de apilamiento hecho con MonoGame (C#/.NET), donde dos jugadores comparten un tablero, colocan piezas que caen por turnos y manipulan el campo para superar al rival.",
+      it: "Gioco competitivo di rompicapo con blocchi realizzato con MonoGame (C#/.NET), dove due giocatori condividono una tavola, posizionano a turno pezzi in caduta e modificano il campo per resistere più a lungo dell'avversario.",
+    },
+  },
+  {
     slug: 'slinky-escape',
     title: "Slinky Escape",
     summary: {
@@ -72,6 +122,36 @@ const GAMES = [
       en: "A didactic snake arcade game built with MonoGame (C#/.NET), where a greedy snake escapes its terrarium and eats its way through the house, with a story mode and quick matches.",
       es: "Juego arcade didáctico de serpiente hecho con MonoGame (C#/.NET), donde una serpiente glotona escapa de su terrario y come todo por la casa, con modo historia y partidas rápidas.",
       it: "Gioco arcade didattico di serpente realizzato con MonoGame (C#/.NET), dove un serpente goloso fugge dal suo terrario e mangia di tutto per la casa, con modalità storia e partite rapide.",
+    },
+  },
+  {
+    slug: 'the-counterspy',
+    title: "The Counterspy",
+    summary: {
+      'pt-BR': "Jogo de infiltração e espionagem feito com MonoGame (C#/.NET), onde você invade edifícios corporativos, se disfarça de funcionário, investiga atividades suspeitas e identifica agentes infiltrados sem ser descoberto.",
+      en: "A stealth and espionage game built with MonoGame (C#/.NET), where you infiltrate corporate buildings, disguise yourself as an employee, investigate suspicious activities, and identify undercover agents without getting caught.",
+      es: "Juego de sigilo y espionaje hecho con MonoGame (C#/.NET), donde te infiltras en edificios corporativos, te disfrazas de empleado, investigas actividades sospechosas e identificas agentes encubiertos sin ser descubierto.",
+      it: "Gioco di furtività e spionaggio realizzato con MonoGame (C#/.NET), dove ti infiltri in edifici aziendali, ti travesti da dipendente, indaghi attività sospette e identifichi agenti segreti senza farti scoprire.",
+    },
+  },
+  {
+    slug: 'to-the-moon-and-beyond',
+    title: "To the Moon and Beyond",
+    summary: {
+      'pt-BR': "Jogo casual de plataforma vertical feito com MonoGame (C#/.NET), onde você usa um pogo e física de baixa gravidade para saltar entre meteoritos, dominar impulsos especiais e perseguir seu queijo perdido no espaço.",
+      en: "A casual vertical platformer built with MonoGame (C#/.NET), where you use a pogo stick and low-gravity physics to jump across meteorites, master special bounces, and chase your lost cheese into space.",
+      es: "Juego casual de plataformas verticales hecho con MonoGame (C#/.NET), donde usas un pogo y física de baja gravedad para saltar entre meteoritos, dominar rebotes especiales y perseguir tu queso perdido en el espacio.",
+      it: "Gioco casual di piattaforme verticali realizzato con MonoGame (C#/.NET), dove usi un pogo e la fisica di bassa gravità per saltare tra meteoriti, padroneggiare rimbalzi speciali e inseguire il tuo formaggio perduto nello spazio.",
+    },
+  },
+  {
+    slug: 'trebucket-siege',
+    title: "Trebucket Siege",
+    summary: {
+      'pt-BR': "Jogo de ação e estratégia feito com MonoGame (C#/.NET), onde você comanda trabucos móveis, calcula trajetórias balísticas, destrói fortificações inimigas e defende suas máquinas de cerco contra ameaças.",
+      en: "An action and strategy game built with MonoGame (C#/.NET), where you command mobile trebuchets, calculate ballistic trajectories, destroy enemy fortifications, and defend your siege engines against active threats.",
+      es: "Juego de acción y estrategia hecho con MonoGame (C#/.NET), donde comandas trebuchets móviles, calculas trayectorias balísticas, destruyes fortificaciones enemigas y defiendes tus máquinas de asedio contra amenazas activas.",
+      it: "Gioco d'azione e strategia realizzato con MonoGame (C#/.NET), dove comandi trabucchi mobili, calcoli traiettorie balistiche, distruggi fortificazioni nemiche e difendi le tue macchine d'assedio dalle minacce.",
     },
   },
 ];
