@@ -128,9 +128,9 @@ export const T = {
     workingOn: 'No que estou trabalhando',
     workingOnList: {
       books: [
-        'Publicação gratuita do "Guia de Arquitetura de Decisão" e da coleção "Codex Existentiae" (Universum Arcanum) nas lojas e plataformas que não cobram por isso: Draft2Digital, Google Play Livros, Leanpub, Zenodo, Internet Archive, etc. Previsão: jan. 2027.',
-        'Escrita e publicação, nos mesmos canais, de mais dois livros do Universum Arcanum, com títulos a definir. Previsão: Q1 2027.',
-        'Escrita e publicação, também nesses canais, do "Guia do Arquiteto-Gestor", do "Guia do Arquiteto-Empreendedor" e do "Guia do Arquiteto na Era das IAs". Previsão: Q2 2027.',
+        'Publicação gratuita do "Guia de Arquitetura de Decisão" e da coleção "Codex Existentiae" (Universum Arcanum) no Google Play Livros. Previsão: jan. 2027.',
+        'Escrita e publicação, no Google Play Livros, de mais dois livros do Universum Arcanum, com títulos a definir. Previsão: Q1 2027.',
+        'Escrita e publicação, também no Google Play Livros, do "Guia do Arquiteto-Gestor", do "Guia do Arquiteto-Empreendedor" e do "Guia do Arquiteto na Era das IAs". Previsão: Q2 2027.',
       ],
       games: [
         'Publicação gratuita de jogos MonoGame no itch.io. Previsão: jan. 2027.',
@@ -220,9 +220,9 @@ export const T = {
     workingOn: 'What I\'m Working On',
     workingOnList: {
       books: [
-        'Publishing the "Decision Architecture Handbook" and the "Codex Existentiae" collection (Universum Arcanum) for free on stores and platforms that don\'t charge authors: Draft2Digital, Google Play Books, Leanpub, Zenodo, Internet Archive, etc. Expected: Jan 2027.',
-        'Writing two more Universum Arcanum books, titles to be defined, and publishing them through the same channels. Expected: Q1 2027.',
-        'Writing "The Architect-Manager Handbook", "The Architect-Entrepreneur Handbook", and "The Architect in the Age of AIs", also to be published through these channels. Expected: Q2 2027.',
+        'Publishing the "Decision Architecture Handbook" and the "Codex Existentiae" collection (Universum Arcanum) for free on Google Play Books. Expected: Jan 2027.',
+        'Writing two more Universum Arcanum books, titles to be defined, and publishing them through Google Play Books. Expected: Q1 2027.',
+        'Writing "The Architect-Manager Handbook", "The Architect-Entrepreneur Handbook", and "The Architect in the Age of AIs", also to be published through Google Play Books. Expected: Q2 2027.',
       ],
       games: [
         'Publishing MonoGame games for free on itch.io. Expected: Jan 2027.',
@@ -312,9 +312,9 @@ export const T = {
     workingOn: 'En qué estoy trabajando',
     workingOnList: {
       books: [
-        'Publicación gratuita de la "Guía de Arquitectura de Decisiones" y de la colección "Codex Existentiae" (Universum Arcanum) en las tiendas y plataformas que no cobran por ello: Draft2Digital, Google Play Libros, Leanpub, Zenodo, Internet Archive, etc. Previsión: ene. 2027.',
-        'Escritura y publicación, en los mismos canales, de dos libros más del Universum Arcanum, con títulos por definir. Previsión: Q1 2027.',
-        'Escritura y publicación, también en estos canales, de la "Guía del Arquitecto-Gestor", la "Guía del Arquitecto-Emprendedor" y la "Guía del Arquitecto en la Era de las IA". Previsión: Q2 2027.',
+        'Publicación gratuita de la "Guía de Arquitectura de Decisiones" y de la colección "Codex Existentiae" (Universum Arcanum) en Google Play Libros. Previsión: ene. 2027.',
+        'Escritura y publicación, en Google Play Libros, de dos libros más del Universum Arcanum, con títulos por definir. Previsión: Q1 2027.',
+        'Escritura y publicación, también en Google Play Libros, de la "Guía del Arquitecto-Gestor", la "Guía del Arquitecto-Emprendedor" y la "Guía del Arquitecto en la Era de las IA". Previsión: Q2 2027.',
       ],
       games: [
         'Publicación gratuita de juegos MonoGame en itch.io. Previsión: ene. 2027.',
@@ -404,9 +404,9 @@ export const T = {
     workingOn: 'A cosa sto lavorando',
     workingOnList: {
       books: [
-        'Pubblicazione gratuita della "Guida all\'Architettura delle Decisioni" e della collana "Codex Existentiae" (Universum Arcanum) negli store e sulle piattaforme che non richiedono costi di pubblicazione: Draft2Digital, Google Play Libri, Leanpub, Zenodo, Internet Archive, ecc. Previsione: gen. 2027.',
-        'Scrittura e pubblicazione, sugli stessi canali, di altri due libri dell\'Universum Arcanum, con titoli da definire. Previsione: Q1 2027.',
-        'Scrittura e pubblicazione, sempre su questi canali, della "Guida dell\'Architetto-Manager", della "Guida dell\'Architetto-Imprenditore" e della "Guida dell\'Architetto nell\'Era delle IA". Previsione: Q2 2027.',
+        'Pubblicazione gratuita della "Guida all\'Architettura delle Decisioni" e della collana "Codex Existentiae" (Universum Arcanum) su Google Play Libri. Previsione: gen. 2027.',
+        'Scrittura e pubblicazione, su Google Play Libri, di altri due libri dell\'Universum Arcanum, con titoli da definire. Previsione: Q1 2027.',
+        'Scrittura e pubblicazione, sempre su Google Play Libri, della "Guida dell\'Architetto-Manager", della "Guida dell\'Architetto-Imprenditore" e della "Guida dell\'Architetto nell\'Era delle IA". Previsione: Q2 2027.',
       ],
       games: [
         'Pubblicazione gratuita di giochi MonoGame su itch.io. Previsione: gen. 2027.',
