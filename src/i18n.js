@@ -130,7 +130,7 @@ export const T = {
       ],
       games: [
         'Adaptação para Android e Web dos 16 jogos em MonoGame já publicados. Previsão: Q1 2027.',
-        'Publicação gratuita desses jogos nas lojas e plataformas que não cobram por isso: itch.io, Game Jolt, F-Droid e Flathub. Previsão: Q1 2027.',
+        'Publicação gratuita desses jogos no itch.io. Previsão: Q1 2027.',
         'Seleção de novos jogos, entre os mais simples do repositório project-ideas, para implementar e publicar conforme o tempo disponível. Meta: cerca de um por quadrimestre.',
       ],
       otherProjects: [
@@ -223,7 +223,7 @@ export const T = {
       ],
       games: [
         'Porting the 16 published MonoGame games to Android and Web. Expected: Q1 2027.',
-        'Publishing these games for free on stores and platforms that don\'t charge developers: itch.io, Game Jolt, F-Droid, and Flathub. Expected: Q1 2027.',
+        'Publishing these games for free on itch.io. Expected: Q1 2027.',
         'Selecting new games, among the simplest in the project-ideas repository, to implement and publish as time allows. Goal: around one every four months.',
       ],
       otherProjects: [
@@ -316,7 +316,7 @@ export const T = {
       ],
       games: [
         'Adaptación a Android y Web de los 16 juegos en MonoGame ya publicados. Previsión: Q1 2027.',
-        'Publicación gratuita de estos juegos en las tiendas y plataformas que no cobran por ello: itch.io, Game Jolt, F-Droid y Flathub. Previsión: Q1 2027.',
+        'Publicación gratuita de estos juegos en itch.io. Previsión: Q1 2027.',
         'Selección de nuevos juegos, entre los más sencillos del repositorio project-ideas, para implementar y publicar según el tiempo disponible. Meta: alrededor de uno cada cuatro meses.',
       ],
       otherProjects: [
@@ -409,7 +409,7 @@ export const T = {
       ],
       games: [
         'Adattamento per Android e Web dei 16 giochi in MonoGame già pubblicati. Previsione: Q1 2027.',
-        'Pubblicazione gratuita di questi giochi negli store e sulle piattaforme che non richiedono costi di pubblicazione: itch.io, Game Jolt, F-Droid e Flathub. Previsione: Q1 2027.',
+        'Pubblicazione gratuita di questi giochi su itch.io. Previsione: Q1 2027.',
         'Selezione di nuovi giochi, tra i più semplici del repository project-ideas, da implementare e pubblicare in base al tempo disponibile. Obiettivo: circa uno ogni quattro mesi.',
       ],
       otherProjects: [
