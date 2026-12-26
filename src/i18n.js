@@ -123,6 +123,7 @@ export const T = {
       ['repo-stars', 'Repo Stars', 'Módulo PowerShell para listar, filtrar e exportar estrelas do GitHub para CSV, Markdown ou URLs, incluindo repositórios arquivados e inativos.'],
       ["repo-sync", "Repo Sync", "Módulo PowerShell para gerenciar vários repositórios Git de uma vez: status, pull em lote seguro e arquivos não commitados nem ignorados."],
       ['skills', 'Skills', 'Coleção de skills para agentes de IA, organizadas por domínio e compatíveis com o formato aberto Agent Skills.'],
+      ['market-price', 'Market Price', 'Aplicação web compacta para acompanhar preços de mercado e calcular moedas em uma única página. Sem conta, sem chave de API.'],
     ],
     workingOn: 'No que estou trabalhando',
     workingOnList: {
@@ -132,8 +133,7 @@ export const T = {
         'Escrita e publicação, também nesses canais, do "Guia do Arquiteto-Gestor", do "Guia do Arquiteto-Empreendedor" e do "Guia do Arquiteto na Era das IAs". Previsão: Q2 2027.',
       ],
       games: [
-        'Adaptação para Android e Web dos 16 jogos em MonoGame já publicados. Previsão: Q1 2027.',
-        'Publicação gratuita desses jogos no itch.io. Previsão: Q1 2027.',
+        'Publicação gratuita de jogos MonoGame no itch.io. Previsão: Q1 2027.',
         'Seleção de novos jogos, entre os mais simples do repositório project-ideas, para implementar e publicar conforme o tempo disponível. Meta: cerca de um por quadrimestre.',
       ],
       otherProjects: [
@@ -214,6 +214,7 @@ export const T = {
       ['repo-stars', 'Repo Stars', 'A PowerShell module to list, filter, and export GitHub stars to CSV, Markdown, or plain URLs, including archived and inactive repositories.'],
       ["repo-sync", "Repo Sync", "A PowerShell module for managing many Git repositories at once: status overview, safe bulk pull, and files neither committed nor ignored."],
       ['skills', 'Skills', 'A collection of agent skills organized by domain and compatible with the open Agent Skills format.'],
+      ['market-price', 'Market Price', 'A compact market watchlist and currency calculator in a single web page. No account, no API key.'],
     ],
     workingOn: 'What I\'m Working On',
     workingOnList: {
@@ -223,8 +224,7 @@ export const T = {
         'Writing "The Architect-Manager Handbook", "The Architect-Entrepreneur Handbook", and "The Architect in the Age of AIs", also to be published through these channels. Expected: Q2 2027.',
       ],
       games: [
-        'Porting the 16 published MonoGame games to Android and Web. Expected: Q1 2027.',
-        'Publishing these games for free on itch.io. Expected: Q1 2027.',
+        'Publishing MonoGame games for free on itch.io. Expected: Q1 2027.',
         'Selecting new games, among the simplest in the project-ideas repository, to implement and publish as time allows. Goal: around one every four months.',
       ],
       otherProjects: [
@@ -305,6 +305,7 @@ export const T = {
       ['repo-stars', 'Repo Stars', 'Módulo de PowerShell para listar, filtrar y exportar estrellas de GitHub a CSV, Markdown o URLs, incluidos repositorios archivados e inactivos.'],
       ["repo-sync", "Repo Sync", "Módulo de PowerShell para gestionar varios repositorios Git a la vez: estado, pull en lote seguro y archivos ni confirmados ni ignorados."],
       ['skills', 'Skills', 'Colección de skills para agentes de IA, organizadas por dominio y compatibles con el formato abierto Agent Skills.'],
+      ['market-price', 'Market Price', 'Aplicación web compacta para seguir precios de mercado y calcular monedas en una sola página. Sin cuenta, sin clave de API.'],
     ],
     workingOn: 'En qué estoy trabajando',
     workingOnList: {
@@ -314,8 +315,7 @@ export const T = {
         'Escritura y publicación, también en estos canales, de la "Guía del Arquitecto-Gestor", la "Guía del Arquitecto-Emprendedor" y la "Guía del Arquitecto en la Era de las IA". Previsión: Q2 2027.',
       ],
       games: [
-        'Adaptación a Android y Web de los 16 juegos en MonoGame ya publicados. Previsión: Q1 2027.',
-        'Publicación gratuita de estos juegos en itch.io. Previsión: Q1 2027.',
+        'Publicación gratuita de juegos MonoGame en itch.io. Previsión: Q1 2027.',
         'Selección de nuevos juegos, entre los más sencillos del repositorio project-ideas, para implementar y publicar según el tiempo disponible. Meta: alrededor de uno cada cuatro meses.',
       ],
       otherProjects: [
@@ -396,6 +396,7 @@ export const T = {
       ['repo-stars', 'Repo Stars', 'Modulo PowerShell per elencare, filtrare ed esportare le stelle GitHub in CSV, Markdown o URL, inclusi i repository archiviati e inattivi.'],
       ["repo-sync", "Repo Sync", "Modulo PowerShell per gestire più repository Git insieme: stato, pull in blocco sicuro e file né committati né ignorati."],
       ['skills', 'Skills', 'Una raccolta di skill per agenti IA, organizzate per dominio e compatibili con il formato aperto Agent Skills.'],
+      ['market-price', 'Market Price', 'Applicazione web compatta per monitorare i prezzi di mercato e calcolare valute in una singola pagina. Senza account, senza chiave API.'],
     ],
     workingOn: 'A cosa sto lavorando',
     workingOnList: {
@@ -405,8 +406,7 @@ export const T = {
         'Scrittura e pubblicazione, sempre su questi canali, della "Guida dell\'Architetto-Manager", della "Guida dell\'Architetto-Imprenditore" e della "Guida dell\'Architetto nell\'Era delle IA". Previsione: Q2 2027.',
       ],
       games: [
-        'Adattamento per Android e Web dei 16 giochi in MonoGame già pubblicati. Previsione: Q1 2027.',
-        'Pubblicazione gratuita di questi giochi su itch.io. Previsione: Q1 2027.',
+        'Pubblicazione gratuita di giochi MonoGame su itch.io. Previsione: Q1 2027.',
         'Selezione di nuovi giochi, tra i più semplici del repository project-ideas, da implementare e pubblicare in base al tempo disponibile. Obiettivo: circa uno ogni quattro mesi.',
       ],
       otherProjects: [
