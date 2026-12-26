@@ -120,7 +120,6 @@ export const T = {
     otherProjects: 'Outros Projetos',
     projectList: [
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Aplicação .NET 10 com APIs REST e MCP para dados históricos e geração de jogos das loterias brasileiras.'],
-      ['market-price', 'Market Price', 'Módulo PowerShell para consultar cotações do mercado pelo terminal: moedas, criptomoedas, ações e índices como o Ibovespa, sem cadastro.'],
       ['repo-stars', 'Repo Stars', 'Módulo PowerShell para listar, filtrar e exportar estrelas do GitHub para CSV, Markdown ou URLs, incluindo repositórios arquivados e inativos.'],
       ["repo-sync", "Repo Sync", "Módulo PowerShell para gerenciar vários repositórios Git de uma vez: status, pull em lote seguro e arquivos não commitados nem ignorados."],
       ['skills', 'Skills', 'Coleção de skills para agentes de IA, organizadas por domínio e compatíveis com o formato aberto Agent Skills.'],
@@ -139,7 +138,6 @@ export const T = {
       ],
       otherProjects: [
         'Implementação do projeto social-medias, para organizar minhas redes sociais. Previsão: Q1 2027.',
-        'Publicação dos módulos PowerShell (Market Price, Repo Stars e Repo Sync) na PowerShell Gallery. Previsão: Q1 2027.',
       ],
     },
     back: 'Voltar',
@@ -213,7 +211,6 @@ export const T = {
     otherProjects: 'Other Projects',
     projectList: [
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'A .NET 10 application with REST APIs and MCP for Brazilian lottery history and game generation.'],
-      ['market-price', 'Market Price', 'A PowerShell module for quick market quotes from the terminal: currencies, crypto, stocks, and indexes such as Ibovespa, with no sign-up required.'],
       ['repo-stars', 'Repo Stars', 'A PowerShell module to list, filter, and export GitHub stars to CSV, Markdown, or plain URLs, including archived and inactive repositories.'],
       ["repo-sync", "Repo Sync", "A PowerShell module for managing many Git repositories at once: status overview, safe bulk pull, and files neither committed nor ignored."],
       ['skills', 'Skills', 'A collection of agent skills organized by domain and compatible with the open Agent Skills format.'],
@@ -232,7 +229,6 @@ export const T = {
       ],
       otherProjects: [
         'Implementing the social-medias project to organize my social networks. Expected: Q1 2027.',
-        'Publishing the PowerShell modules (Market Price, Repo Stars, and Repo Sync) to the PowerShell Gallery. Expected: Q1 2027.',
       ],
     },
     back: 'Back',
@@ -306,7 +302,6 @@ export const T = {
     otherProjects: 'Otros Proyectos',
     projectList: [
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Aplicación .NET 10 con APIs REST y MCP para datos históricos y generación de juegos de las loterías brasileñas.'],
-      ['market-price', 'Market Price', 'Módulo de PowerShell para consultar cotizaciones del mercado desde la terminal: divisas, criptomonedas, acciones e índices como el Ibovespa, sin necesidad de registrarse.'],
       ['repo-stars', 'Repo Stars', 'Módulo de PowerShell para listar, filtrar y exportar estrellas de GitHub a CSV, Markdown o URLs, incluidos repositorios archivados e inactivos.'],
       ["repo-sync", "Repo Sync", "Módulo de PowerShell para gestionar varios repositorios Git a la vez: estado, pull en lote seguro y archivos ni confirmados ni ignorados."],
       ['skills', 'Skills', 'Colección de skills para agentes de IA, organizadas por dominio y compatibles con el formato abierto Agent Skills.'],
@@ -325,7 +320,6 @@ export const T = {
       ],
       otherProjects: [
         'Implementación del proyecto social-medias para organizar mis redes sociales. Previsión: Q1 2027.',
-        'Publicación de los módulos de PowerShell (Market Price, Repo Stars y Repo Sync) en la PowerShell Gallery. Previsión: Q1 2027.',
       ],
     },
     back: 'Volver',
@@ -399,7 +393,6 @@ export const T = {
     otherProjects: 'Altri Progetti',
     projectList: [
       ['brazilian-lottery-platform', 'Brazilian Lottery Platform', 'Applicazione .NET 10 con API REST e MCP per lo storico e la generazione di giocate delle lotterie brasiliane.'],
-      ['market-price', 'Market Price', 'Modulo PowerShell per consultare le quotazioni di mercato dal terminale: valute, criptovalute, azioni e indici come Ibovespa, senza registrazione.'],
       ['repo-stars', 'Repo Stars', 'Modulo PowerShell per elencare, filtrare ed esportare le stelle GitHub in CSV, Markdown o URL, inclusi i repository archiviati e inattivi.'],
       ["repo-sync", "Repo Sync", "Modulo PowerShell per gestire più repository Git insieme: stato, pull in blocco sicuro e file né committati né ignorati."],
       ['skills', 'Skills', 'Una raccolta di skill per agenti IA, organizzate per dominio e compatibili con il formato aperto Agent Skills.'],
@@ -418,7 +411,6 @@ export const T = {
       ],
       otherProjects: [
         'Implementazione del progetto social-medias per organizzare i miei social network. Previsione: Q1 2027.',
-        'Pubblicazione dei moduli PowerShell (Market Price, Repo Stars e Repo Sync) sulla PowerShell Gallery. Previsione: Q1 2027.',
       ],
     },
     back: 'Indietro',
