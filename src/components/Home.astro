@@ -1,5 +1,6 @@
 ---
 import Footer from './Footer.astro';
+import SocialIcon from './SocialIcon.astro';
 import { T, LINKS, writingsUrl, articleUrl, bookmarksUrl, ideasUrl, techNewsUrl, techToolsUrl } from '../i18n.js';
 import { getWritings } from '../lib/writings.js';
 import { getBookmarks } from '../lib/bookmarks.js';
@@ -17,9 +18,13 @@ const ideas = getIdeas(lang);
 const social = [
   ['Email', LINKS.email],
   ['GitHub', LINKS.github],
+  ['Instagram', LINKS.instagram],
+  ['itch.io', LINKS.itch],
   ['LinkedIn', LINKS.linkedin],
   ['Medium', LINKS.medium],
   ['Substack', LINKS.substack],
+  ['X', LINKS.x],
+  ['YouTube', LINKS.youtube],
 ].sort((a, b) => a[0].localeCompare(b[0]));
 const projects = [...t.projectList].sort((a, b) => a[1].localeCompare(b[1]));
 const books = getBooks(lang);
@@ -31,11 +36,8 @@ const games = getGames(lang);
   <h1>Carlos Zanoveli</h1>
   <p class="role">{t.title}</p>
   <p class="links">
-    {social.map(([label, href], i) => (
-      <>
-        {i > 0 && <span>|</span>}
-        <a href={href}>{label}</a>
-      </>
+    {social.map(([label, href]) => (
+      <a href={href} aria-label={label} title={label}><SocialIcon name={label} /></a>
     ))}
   </p>
 </header>
@@ -207,8 +209,18 @@ const games = getGames(lang);
   }
   .hero h1 { font-size: 2.2rem; margin: 0.75rem 0 0.25rem; }
   .role { color: var(--muted); margin: 0 0 0.75rem; }
-  .links { font-size: 0.95rem; }
-  .links span { color: var(--muted); margin: 0 0.35rem; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; }
+  .links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--muted);
+    transition: color 150ms ease;
+  }
+  .links a:hover,
+  .links a:focus-visible { color: var(--accent); }
 
   .section-anchor {
     margin-left: 0.45rem;
