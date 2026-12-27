@@ -133,7 +133,6 @@ export const T = {
         'Escrita e publicação, também no Google Play Livros, do "Guia do Arquiteto-Gestor", do "Guia do Arquiteto-Empreendedor" e do "Guia do Arquiteto na Era das IAs". Previsão: Q2 2027.',
       ],
       games: [
-        'Publicação gratuita de jogos MonoGame no itch.io. Previsão: jan. 2027.',
         'Seleção de novos jogos, entre os mais simples do repositório project-ideas, para implementar e publicar conforme o tempo disponível. Meta: cerca de um por mês.',
       ],
       otherProjects: [
@@ -225,7 +224,6 @@ export const T = {
         'Writing "The Architect-Manager Handbook", "The Architect-Entrepreneur Handbook", and "The Architect in the Age of AIs", also to be published through Google Play Books. Expected: Q2 2027.',
       ],
       games: [
-        'Publishing MonoGame games for free on itch.io. Expected: Jan 2027.',
         'Selecting new games, among the simplest in the project-ideas repository, to implement and publish as time allows. Goal: around one per month.',
       ],
       otherProjects: [
@@ -317,7 +315,6 @@ export const T = {
         'Escritura y publicación, también en Google Play Libros, de la "Guía del Arquitecto-Gestor", la "Guía del Arquitecto-Emprendedor" y la "Guía del Arquitecto en la Era de las IA". Previsión: Q2 2027.',
       ],
       games: [
-        'Publicación gratuita de juegos MonoGame en itch.io. Previsión: ene. 2027.',
         'Selección de nuevos juegos, entre los más sencillos del repositorio project-ideas, para implementar y publicar según el tiempo disponible. Meta: alrededor de uno al mes.',
       ],
       otherProjects: [
@@ -409,7 +406,6 @@ export const T = {
         'Scrittura e pubblicazione, sempre su Google Play Libri, della "Guida dell\'Architetto-Manager", della "Guida dell\'Architetto-Imprenditore" e della "Guida dell\'Architetto nell\'Era delle IA". Previsione: Q2 2027.',
       ],
       games: [
-        'Pubblicazione gratuita di giochi MonoGame su itch.io. Previsione: gen. 2027.',
         'Selezione di nuovi giochi, tra i più semplici del repository project-ideas, da implementare e pubblicare in base al tempo disponibile. Obiettivo: circa uno al mese.',
       ],
       otherProjects: [

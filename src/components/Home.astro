@@ -112,14 +112,14 @@ const games = getGames(lang);
         {games.map((g) => (
           <li>
             <a href={g.repo} class="cover">
-              <img src={g.image} alt={g.title} width="640" height="360" loading="lazy" />
+              <img src={g.image} alt={g.title} width="630" height="500" loading="lazy" />
             </a>
             <h4>{g.title}</h4>
             <p>{g.summary}</p>
             <p class="actions">
               <a href={g.repo}>GitHub</a>
               <span>·</span>
-              <a href={g.release}>Last release</a>
+              <a href={g.play}>Play Game</a>
             </p>
           </li>
         ))}

@@ -1,5 +1,5 @@
 // Jogos da seção Games, em ordem alfabética de título.
-// A imagem fica em public/games/<slug>.jpg, com 640 x 360 px (um screenshot de gameplay).
+// A imagem fica em public/games/<slug>.png, com 630 x 500 px (a cover do jogo).
 // Para um jogo novo: adicione uma entrada aqui e a imagem em public/games/.
 import { LINKS } from '../i18n.js';
 
@@ -171,9 +171,9 @@ export function getGames(lang) {
     slug: g.slug,
     title: g.title,
     summary: g.summary[lang],
-    image: `/games/${g.slug}.jpg`,
+    image: `/games/${g.slug}.png`,
     repo: `${LINKS.github}/${g.slug}`,
-    // O GitHub redireciona para a release mais recente (ignora pre-releases e rascunhos).
-    release: `${LINKS.github}/${g.slug}/releases/latest`,
+    // A página no itch.io tem o mesmo nome do repositório.
+    play: `${LINKS.itch}${g.slug}`,
   })).sort((a, b) => a.title.localeCompare(b.title));
 }

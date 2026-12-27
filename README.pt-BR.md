@@ -17,7 +17,7 @@ O site reúne uma breve apresentação, meus livros, meus jogos, páginas de bus
 | `src/lib/writings.js` | Lê os artigos do repositório [writings](https://github.com/cpzjunior/writings) durante o build. |
 | `src/lib/bookmarks.js` | Lê os links do repositório [bookmarks](https://github.com/cpzjunior/bookmarks) durante o build. |
 | `src/lib/ideas.js` | Lê as ideias do repositório [project-ideas](https://github.com/cpzjunior/project-ideas) durante o build. |
-| `src/lib/games.js` | Os jogos da seção Jogos. Cada um tem um screenshot de 640 × 360 em `public/games/<slug>.jpg`. |
+| `src/lib/games.js` | Os jogos da seção Jogos. Cada um tem uma cover de 630 × 500 em `public/games/<slug>.png`. |
 | `src/lib/books.js` | Lista de livros e séries da página inicial, com textos e links. |
 | `src/pages/[...path].astro` | Rota única que gera a página inicial, o índice de escritos, cada artigo e as páginas de favoritos e de ideias em todos os idiomas. |
 | `src/pages/llms.txt.js` | Gera o `/llms.txt`, um resumo do site para sistemas de IA. |
