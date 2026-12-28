@@ -164,6 +164,16 @@ const GAMES = [
       it: "Gioco d'azione e strategia realizzato con MonoGame (C#/.NET), dove comandi trabucchi mobili, calcoli traiettorie balistiche, distruggi fortificazioni nemiche e difendi le tue macchine d'assedio dalle minacce.",
     },
   },
+  {
+    slug: 'varzea-soccer',
+    title: "Varzea Soccer: Inglourious Ballers",
+    summary: {
+      'pt-BR': "Jogo de futebol arcade pastelão feito com MonoGame (C#/.NET), onde você leva um time de bairro do churrasco de domingo ao título mundial em campo de terra, com uma vaca no meio e nenhum juiz à vista.",
+      en: "A slapstick arcade football game built with MonoGame (C#/.NET), where you take a neighborhood team from the Sunday barbecue to the world title on a dirt pitch, with a cow in the middle and no referee in sight.",
+      es: "Juego de fútbol arcade lleno de payasadas hecho con MonoGame (C#/.NET), donde llevas a un equipo de barrio del asado del domingo al título mundial en una cancha de tierra, con una vaca en el medio y ningún árbitro a la vista.",
+      it: "Gioco di calcio arcade pieno di gag realizzato con MonoGame (C#/.NET), dove porti una squadra di quartiere dalla grigliata della domenica al titolo mondiale su un campo di terra, con una mucca in mezzo e nessun arbitro in vista.",
+    },
+  },
 ];
 
 export function getGames(lang) {
