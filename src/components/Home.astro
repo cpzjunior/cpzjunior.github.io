@@ -64,7 +64,7 @@ const games = getGames(lang);
         <input type="search" name="q" placeholder={t.bookmarksPlaceholder} aria-label={t.bookmarksSearch} />
         <button type="submit">{t.bookmarksSearch}</button>
       </form>
-      <p><a href={bookmarksUrl(lang)}>{t.bookmarksCount(bookmarks.total, bookmarks.total)} →</a></p>
+      <p><a href={bookmarksUrl(lang)}>{t.allBookmarks} →</a></p>
     </section>
   )}
 
@@ -73,7 +73,9 @@ const games = getGames(lang);
     {books.map((group) => (
       <div class="series">
         <h3>{group.title}</h3>
-        {group.text && <p>{group.text}</p>}
+        {group.text && (
+          <p>{group.url ? <><a href={group.url}>{group.title}</a>{group.text.slice(group.title.length)}</> : group.text}</p>
+        )}
         <ul>
           {group.books.map((b) => (
             <li>
@@ -135,7 +137,7 @@ const games = getGames(lang);
         <input type="search" name="q" placeholder={t.ideasPlaceholder} aria-label={`${t.bookmarksSearch}: ${t.ideas}`} />
         <button type="submit">{t.bookmarksSearch}</button>
       </form>
-      <p><a href={ideasUrl(lang)}>{t.ideasCount(ideas.total, ideas.total)} →</a></p>
+      <p><a href={ideasUrl(lang)}>{t.allIdeas} →</a></p>
     </section>
   )}
 

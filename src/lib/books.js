@@ -100,13 +100,15 @@ const BOOKS = [
     ],
   },
   {
-    title: 'Codex Existentiae',
+    title: 'Universum Arcanum',
+    // Com url, o título no começo do texto vira link. Por isso, o texto precisa começar pelo título.
+    url: LINKS.universumRepo,
     text: {
       'pt-BR':
-        'Tratado em quatro livros sobre a Existência, a Criação, a magia e a sociedade arcana. Escrito na voz do Arquimago Asterion Valerius, personagem fictício, faz parte do Universum Arcanum, meu universo de fantasia sombria.',
-      en: 'A treatise in four books on Existence, Creation, magic, and arcane society. Written in the voice of Archmage Asterion Valerius, a fictional character, it is part of Universum Arcanum, my dark fantasy universe.',
-      es: 'Tratado en cuatro libros sobre la Existencia, la Creación, la magia y la sociedad arcana. Escrito en la voz del Archimago Asterion Valerius, personaje ficticio, forma parte del Universum Arcanum, mi universo de fantasía oscura.',
-      it: "Trattato in quattro libri sull'Esistenza, la Creazione, la magia e la società arcana. Scritto con la voce dell'Arcimago Asterion Valerius, personaggio immaginario, fa parte dell'Universum Arcanum, il mio universo dark fantasy.",
+        'Universum Arcanum é o meu universo de fantasia sombria, com duas séries até agora. Codex Existentiae é um tratado em quatro livros sobre a Existência, a Criação, a magia e a sociedade arcana, escrito na voz do Arquimago Asterion Valerius. De Antimago relata a história de um arquimago condenado por assassinato, na voz do Arquimago Marcian Corvinus. Os dois narradores são personagens fictícios.',
+      en: 'Universum Arcanum is my dark fantasy universe, with two series so far. Codex Existentiae is a treatise in four books on Existence, Creation, magic, and arcane society, written in the voice of Archmage Asterion Valerius. De Antimago tells the story of an archmage condemned for murder, in the voice of Archmage Marcian Corvinus. Both narrators are fictional characters.',
+      es: 'Universum Arcanum es mi universo de fantasía oscura, con dos series hasta ahora. Codex Existentiae es un tratado en cuatro libros sobre la Existencia, la Creación, la magia y la sociedad arcana, escrito en la voz del Archimago Asterion Valerius. De Antimago relata la historia de un archimago condenado por asesinato, en la voz del Archimago Marcian Corvinus. Ambos narradores son personajes ficticios.',
+      it: "Universum Arcanum è il mio universo dark fantasy, con due serie finora. Codex Existentiae è un trattato in quattro libri sull'Esistenza, la Creazione, la magia e la società arcana, scritto con la voce dell'Arcimago Asterion Valerius. De Antimago racconta la storia di un arcimago condannato per omicidio, con la voce dell'Arcimago Marcian Corvinus. Entrambi i narratori sono personaggi immaginari.",
     },
     books: [
       codexBook('01-de-natura-existentiae', 'I. De Natura Existentiae', {
@@ -133,6 +135,17 @@ const BOOKS = [
         es: 'Sobre la Sociedad Arcana',
         it: 'Sulla Società Arcana',
       }),
+      {
+        slug: 'de-antimago-commentarii-inquisitoris',
+        title: 'De Antimago',
+        subtitle: {
+          'pt-BR': 'Commentarii Inquisitoris: Apontamentos do Investigador',
+          en: 'Commentarii Inquisitoris: Notes of the Investigator',
+          es: 'Commentarii Inquisitoris: Apuntes del Investigador',
+          it: "Commentarii Inquisitoris: Appunti dell'Inquirente",
+        },
+        ...bookLinks(LINKS.universumRepo, 'opera-complementaria/de-antimago/commentarii-inquisitoris/', 'de-antimago-commentarii-inquisitoris'),
+      },
     ],
   },
 ];
@@ -154,6 +167,7 @@ const localize = (book, lang) => ({
 export function getBooks(lang) {
   return BOOKS.map((group) => ({
     title: pick(group.title, lang),
+    url: group.url,
     text: pick(group.text, lang),
     books: group.books.map((book) => localize(book, lang)),
   }));
