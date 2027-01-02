@@ -105,10 +105,10 @@ const BOOKS = [
     url: LINKS.universumRepo,
     text: {
       'pt-BR':
-        'Universum Arcanum é o meu universo de fantasia sombria, com duas séries até agora. Codex Existentiae é um tratado em quatro livros sobre a Existência, a Criação, a magia e a sociedade arcana, escrito na voz do Arquimago Asterion Valerius. De Antimago relata a história de um arquimago condenado por assassinato, na voz do Arquimago Marcian Corvinus. Os dois narradores são personagens fictícios.',
-      en: 'Universum Arcanum is my dark fantasy universe, with two series so far. Codex Existentiae is a treatise in four books on Existence, Creation, magic, and arcane society, written in the voice of Archmage Asterion Valerius. De Antimago tells the story of an archmage condemned for murder, in the voice of Archmage Marcian Corvinus. Both narrators are fictional characters.',
-      es: 'Universum Arcanum es mi universo de fantasía oscura, con dos series hasta ahora. Codex Existentiae es un tratado en cuatro libros sobre la Existencia, la Creación, la magia y la sociedad arcana, escrito en la voz del Archimago Asterion Valerius. De Antimago relata la historia de un archimago condenado por asesinato, en la voz del Archimago Marcian Corvinus. Ambos narradores son personajes ficticios.',
-      it: "Universum Arcanum è il mio universo dark fantasy, con due serie finora. Codex Existentiae è un trattato in quattro libri sull'Esistenza, la Creazione, la magia e la società arcana, scritto con la voce dell'Arcimago Asterion Valerius. De Antimago racconta la storia di un arcimago condannato per omicidio, con la voce dell'Arcimago Marcian Corvinus. Entrambi i narratori sono personaggi immaginari.",
+        'Universum Arcanum é o meu universo de fantasia sombria, contado em obras escritas por seus próprios habitantes. O Codex Existentiae, em quatro livros, trata da Existência, da Criação, da magia e da sociedade arcana. Os demais livros são relatos independentes sobre personagens e acontecimentos desse mundo. Todos os narradores são personagens fictícios.',
+      en: 'Universum Arcanum is my dark fantasy universe, told through works written by its own inhabitants. The Codex Existentiae, in four books, covers Existence, Creation, magic, and arcane society. The other books are standalone accounts of characters and events from that world. All narrators are fictional characters.',
+      es: 'Universum Arcanum es mi universo de fantasía oscura, contado en obras escritas por sus propios habitantes. El Codex Existentiae, en cuatro libros, trata de la Existencia, la Creación, la magia y la sociedad arcana. Los demás libros son relatos independientes sobre personajes y acontecimientos de ese mundo. Todos los narradores son personajes ficticios.',
+      it: "Universum Arcanum è il mio universo dark fantasy, raccontato in opere scritte dai suoi stessi abitanti. Il Codex Existentiae, in quattro libri, tratta dell'Esistenza, della Creazione, della magia e della società arcana. Gli altri libri sono racconti indipendenti su personaggi e avvenimenti di quel mondo. Tutti i narratori sono personaggi immaginari.",
     },
     books: [
       codexBook('01-de-natura-existentiae', 'I. De Natura Existentiae', {
@@ -145,6 +145,17 @@ const BOOKS = [
           it: "Commentarii Inquisitoris: Appunti dell'Inquirente",
         },
         ...bookLinks(LINKS.universumRepo, 'opera-complementaria/de-antimago/commentarii-inquisitoris/', 'de-antimago-commentarii-inquisitoris'),
+      },
+      {
+        slug: 'de-ultimo-imperatore-relatio-ex-cineribus',
+        title: 'De Ultimo Imperatore',
+        subtitle: {
+          'pt-BR': 'Relatio ex Cineribus: Relato das Cinzas',
+          en: 'Relatio ex Cineribus: An Account from the Ashes',
+          es: 'Relatio ex Cineribus: Relato de las Cenizas',
+          it: 'Relatio ex Cineribus: Racconto dalle Ceneri',
+        },
+        ...bookLinks(LINKS.universumRepo, 'opera-complementaria/de-ultimo-imperatore/relatio-ex-cineribus/', 'de-ultimo-imperatore-relatio-ex-cineribus'),
       },
     ],
   },
